@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implantes</title>
+<style>
+/* ===== ESTILO — altera as cores aqui ===== */
+:root{--bg:#f4f6f8;--card:#fff;--txt:#1d2733;--muted:#6b7785;--accent:#0b6bcb;--ok:#1a8a4a;--warn:#c47a00;--err:#c0392b;--line:#dde3ea;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:16px;background:var(--accent);color:#fff}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:1rem;color:var(--accent)}
+label{display:block;font-size:.8rem;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:inherit}
+textarea{min-height:60px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--err)}
+video{width:100%;border-radius:8px;background:#000;display:none;margin-top:8px}
+#msgs div{padding:8px 10px;border-radius:8px;margin-top:8px;font-size:.88rem}
+.m-ok{background:#e6f5ec;color:var(--ok)}.m-warn{background:#fff3dc;color:var(--warn)}.m-err{background:#fbe7e4;color:var(--err)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+li:last-child{border:0}
+li small{display:block;color:var(--muted)}
+.empty{color:var(--muted);font-size:.9rem}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
+</style>
+</head>
+<body>
+<header><h1>Implantes</h1><p>Leitura de códigos UDI para o Google Sheets</p></header>
+<main>
+
+<section id="s-cirurgia">
+  <h2>Cirurgia</h2>
+  <div class="row">
+    <div><label for="nsc">NSC</label><input id="nsc" inputmode="numeric" placeholder="Nº de processo"></div>
+    <div><label for="data">Data</label><input id="data" type="date"></div>
+  </div>
+</section>
+
+<section id="s-leitura">
+  <h2>Leitura</h2>
+  <p class="empty" style="margin:0 0 8px">Aponta a câmara ao código quadrado (Data Matrix) da embalagem.</p>
+  <div class="btns" style="margin-top:0">
+    <button class="primary" id="btnCam">Abrir câmara</button>
+    <button id="btnFoto">Tirar foto</button>
+    <input id="foto" type="file" accept="image/*" capture="environment" hidden>
+  </div>
+  <video id="video" playsinline muted></video>
+  <label for="manual">Ou escreve / lê com leitor USB</label>
+  <input id="manual" placeholder="(01)0123...(17)...(10)..." autocomplete="off">
+  <div id="msgs"></div>
+</section>
+
+<section id="s-implante">
+  <h2>Implante</h2>
+  <label for="dispositivo">Procedimento / tipo de implante</label>
+  <select id="dispositivo"></select>
+  <label for="componente">Dispositivo / componente</label>
+  <select id="componente"></select>
+  <div id="boxLado" style="display:none">
+    <label for="lado">Lado</label>
+    <select id="lado"><option value="">— escolher —</option><option>Direito</option><option>Esquerdo</option><option>Standard</option></select>
+  </div>
+  <div class="row">
+    <div><label for="diametro">Diâmetro</label><select id="diametro"></select></div>
+    <div><label for="tamanho">Tamanho</label><select id="tamanho"></select></div>
+  </div>
+  <div class="row">
+    <div><label for="lote">Lote</label><input id="lote"></div>
+    <div><label for="validade">Validade</label><input id="validade" type="date"></div>
+  </div>
+  <div class="row">
+    <div><label for="gtin">GTIN</label><input id="gtin" inputmode="numeric"></div>
+    <div><label for="serie">Nº de série</label><input id="serie"></div>
+  </div>
+  <div class="row">
+    <div><label for="fabrico">Fabrico</label><input id="fabrico" type="date"></div>
+    <div><label for="mais">Mais dados</label><input id="mais"></div>
+  </div>
+  <label for="notas">Notas</label>
+  <textarea id="notas"></textarea>
+  <div class="btns">
+    <button id="btnLimpar">Limpar</button>
+    <button class="primary" id="btnGuardar">Guardar na folha</button>
+  </div>
+</section>
+
+<section id="s-lista">
+  <h2>Implantes desta cirurgia</h2>
+  <ul id="lista"></ul>
+  <p class="empty" id="vazio">Ainda não há implantes.</p>
+  <div class="btns">
+    <button id="btnNova">Nova cirurgia</button>
+    <button class="danger" id="btnCancelar">Cancelar</button>
+    <button id="btnHoje">Hoje</button>
+  </div>
+</section>
+
+<section id="s-def">
+  <h2>Definições</h2>
+  <label for="url">Endereço da app Apps Script (web app)</label>
+  <input id="url" placeholder="https://script.google.com/macros/s/.../exec">
+  <label for="chave">Chave</label>
+  <input id="chave" type="password" autocomplete="off">
+  <div class="chk"><input type="checkbox" id="auto"><label for="auto" style="margin:0">Guardar logo após a leitura</label></div>
+  <div class="btns">
+    <button id="btnLink">Copiar ligação de instalação</button>
+    <button id="btnTeste">Testar ligação</button>
+  </div>
+  <div id="defmsg"></div>
+</section>
+
+</main>
+
+<script>
+/* ===== AVISO DE ERROS — mostra no topo da página o que correu mal e em que linha ===== */
+window.addEventListener('error',function(e){
+  var d=document.createElement('div');
+  d.style.cssText='background:#c0392b;color:#fff;padding:10px 12px;font:14px/1.4 system-ui,sans-serif;position:sticky;top:0;z-index:99';
+  d.textContent='Erro: '+e.message+' (linha '+e.lineno+')';
+  (document.body||document.documentElement).prepend(d);
+});
+</script>
+<script>
+/* ===== CONFIGURAÇÃO — altera aqui ===== */
+// R(início, fim, passo) cria uma lista de números. Ex.: R(240,480,20) → 240, 260, 280 … 480
+const R=(a,b,p=1)=>{ const o=[]; for(let x=a;x<=b+1e-9;x+=p) o.push(String(Math.round(x*100)/100)); return o; };
+const F=l=>l.map(n=>n+' furos');                 // F([6,8]) → '6 furos', '8 furos'
+const MINI=[...R(6,40,2),...R(45,60,5)];             // parafusos mini (2.0 / 2.4): 6 a 60 mm
+const LOCK5=[...R(25,60,2.5),...R(65,120,5)];   // parafusos de bloqueio Stryker 5.0 mm
+const LOCK4=R(20,60,2.5);                         // parafusos de bloqueio Stryker 4.0 mm (hastes de 8 mm)
+const CONFIG = {
+  // PROCEDIMENTOS → dispositivos já definidos → diâmetros e tamanhos (comprimentos, mm).
+  // «grupo:'…'» agrupa os dispositivos na lista (ex.: Pequenos fragmentos).
+  // «lado:true» faz aparecer o campo Lado (Direito/Esquerdo/Standard) nesse dispositivo; «lado:'Standard'» deixa-o já preenchido com Standard.
+  // Para acrescentar: copia uma linha, muda o nome e as listas. Se uma lista ficar vazia, aparece só «+ Adicionar novo…».
+  procedimentos: {
+    "Encavilhamento do fémur": {
+      // ——— Stryker Gamma4 ———
+      "Stryker Gamma4 · Cavilha trocantérica 120°": { grupo:"Stryker Gamma4", lado:"Standard", diametro:["9","10","11","12","13"], tamanho:["170"] },
+      "Stryker Gamma4 · Cavilha trocantérica 125°": { grupo:"Stryker Gamma4", lado:"Standard", diametro:["9","10","11","12","13"], tamanho:["170"] },
+      "Stryker Gamma4 · Cavilha trocantérica 130°": { grupo:"Stryker Gamma4", lado:"Standard", diametro:["9","10","11","12","13"], tamanho:["170"] },
+      "Stryker Gamma4 · Cavilha intermédia 120°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13"], tamanho:["240"] },
+      "Stryker Gamma4 · Cavilha intermédia 125°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13"], tamanho:["240"] },
+      "Stryker Gamma4 · Cavilha intermédia 130°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13"], tamanho:["240"] },
+      "Stryker Gamma4 · Cavilha longa 120°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13","15"], tamanho:["240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker Gamma4 · Cavilha longa 125°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13","15"], tamanho:["240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker Gamma4 · Cavilha longa 130°": { grupo:"Stryker Gamma4", lado:true, diametro:["9","10","11","12","13","15"], tamanho:["240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker Gamma4 · Parafuso cefálico": { grupo:"Stryker Gamma4", diametro:["10.5"], tamanho:["70","75","80","85","90","95","100","105","110","115","120","125","130"] },
+      "Stryker Gamma4 · Tampão standard (Ø12.5, +0)": { grupo:"Stryker Gamma4", diametro:["12.5"] },
+      "Stryker Gamma4 · Tampão Ø15.5": { grupo:"Stryker Gamma4", diametro:["15.5"], tamanho:["+5","+10","+15"] },
+      // ——— Stryker Gamma3 ———
+      "Stryker Gamma3 · Cavilha trocantérica": { grupo:"Stryker Gamma3", lado:"Standard", diametro:["10","11"], tamanho:["170","180","200"] },
+      "Stryker Gamma3 · Cavilha longa": { grupo:"Stryker Gamma3", lado:true, diametro:["10","11"], tamanho:["240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker Gamma3 · Parafuso cefálico (lag screw)": { grupo:"Stryker Gamma3", diametro:["10.5"], tamanho:["70","75","80","85","90","95","100","105","110","115","120","125","130"] },
+      // ——— Stryker T2 Alpha · antegrada ———
+      "Stryker T2 Alpha · Cavilha do fémur (GT)": { grupo:"Stryker T2 Alpha · antegrada", lado:true, diametro:["9","10","11","12","13","14","15"], tamanho:["240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker T2 Alpha · Tampão do fémur Ø13": { grupo:"Stryker T2 Alpha · antegrada", diametro:["13"], tamanho:["+5","+10","+15","+20"] },
+      // ——— Stryker T2 · retrógrada ———
+      "Stryker T2 · Cavilha retrógrada curta": { grupo:"Stryker T2 · retrógrada", lado:"Standard", diametro:["09","10","11","12","13","14"], tamanho:["170","200"] },
+      "Stryker T2 · Cavilha retrógrada longa": { grupo:"Stryker T2 · retrógrada", lado:"Standard", diametro:["09","10","11","12","13","14"], tamanho:["220","240","260","280","300","320","340","360","380","400","420","440","460","480"] },
+      "Stryker T2 · Parafuso condilar": { grupo:"Stryker T2 · retrógrada", diametro:["5.0"], tamanho:["5","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110","115","120"] },
+      "Stryker T2 · Porca do parafuso condilar": { grupo:"Stryker T2 · retrógrada", diametro:["5.0"] },
+      "Stryker T2 · Tampão standard (retro / tornozelo)": { grupo:"Stryker T2 · retrógrada" },
+      // ——— Stryker T2 · recon ———
+      "Stryker T2 Recon · Parafuso cefálico": { grupo:"Stryker T2 · recon", diametro:["6.5"], tamanho:["65","70","75","80","85","90","95","100","105","110"] },
+      // ——— Stryker T2 · parafusos de bloqueio e tampões ———
+      "Stryker T2 Alpha · Parafuso de bloqueio Ø5": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","27.5","30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60","65","70","75","80","85","90","95","100","105","110","115","120"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio Ø4": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["4.0"], tamanho:["20","22","25","27.5","30","32","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio avançado Ø5": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60","65","70","75","80","85","90","95","100"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio avançado Ø4": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["4.0"], tamanho:["27.5","30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57","60"] },
+      "Stryker T2 · Parafuso de bloqueio Ø5 (clássico)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","30","35","40","45","50","55","60","65","70","75","80","85","90","95"] },
+      "Stryker T2 · Parafuso de bloqueio Ø5 rosca parcial (clássico)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","30","35","40","45","50","55","60","65","70","75","80","85","90","95"] },
+      "Stryker T2 Alpha · Tampão standard (fémur / tíbia)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões" }
+    },
+    "Encavilhamento da tíbia": {
+      // ——— Stryker T2 Alpha · tíbia ———
+      "Stryker T2 Alpha · Cavilha da tíbia": { grupo:"Stryker T2 Alpha · tíbia", lado:"Standard", diametro:["8","9","10","11","12","13","14","15"], tamanho:["240","255","270","285","300","315","330","345","360","375","390","405","420"] },
+      "Stryker T2 Alpha · Parafuso de compressão Ø5.5": { grupo:"Stryker T2 Alpha · tíbia", diametro:["5.5"] },
+      "Stryker T2 Alpha · Tampão da tíbia": { grupo:"Stryker T2 Alpha · tíbia", tamanho:["+5","+10","+15","+20","+25"] },
+      // ——— Stryker T2 · parafusos de bloqueio e tampões ———
+      "Stryker T2 Alpha · Parafuso de bloqueio Ø5": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","27.5","30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60","65","70","75","80","85","90","95","100","105","110","115","120"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio Ø4": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["4.0"], tamanho:["20","22","25","27.5","30","32","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio avançado Ø5": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57.5","60","65","70","75","80","85","90","95","100"] },
+      "Stryker T2 Alpha · Parafuso de bloqueio avançado Ø4": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["4.0"], tamanho:["27.5","30","32.5","35","37.5","40","42.5","45","47.5","50","52.5","55","57","60"] },
+      "Stryker T2 · Parafuso de bloqueio Ø5 (clássico)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","30","35","40","45","50","55","60","65","70","75","80","85","90","95"] },
+      "Stryker T2 · Parafuso de bloqueio Ø5 rosca parcial (clássico)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões", diametro:["5.0"], tamanho:["25","30","35","40","45","50","55","60","65","70","75","80","85","90","95"] },
+      "Stryker T2 Alpha · Tampão standard (fémur / tíbia)": { grupo:"Stryker T2 · parafusos de bloqueio e tampões" }
+    },
+    "Encavilhamento do úmero": {
+      "Synthes MultiLoc · Cavilha curta": { lado:true, diametro:["8.0","9.5"], tamanho:["160"] },
+      "Synthes MultiLoc · Cavilha longa": { lado:true, diametro:["7.0","8.5"], tamanho:["180","195","210","225","240","255","270","285","300","315"] },
+      "Synthes MultiLoc · Parafuso MultiLoc (proximal)": {  },
+      "Synthes MultiLoc · Parafuso de bloqueio 3.5 (secundário)": { diametro:["3.5"] },
+      "Synthes MultiLoc · Parafuso de bloqueio 4.0": { diametro:["4.0"] },
+      "Synthes MultiLoc · Tampão": {  }
+    },
+    "Artrodese do tornozelo (cavilha T2)": {
+      "Stryker T2 · Cavilha de artrodese do tornozelo": { lado:true, diametro:["10","11","12"], tamanho:["150","200","300"] },
+      "Stryker T2 · Tampão do tornozelo": { tamanho:["+5","+10","+15"] },
+      "Stryker T2 · Tampão standard (retro / tornozelo)": {  },
+      "Stryker T2 · Parafuso de compressão canulado (tornozelo)": {  }
+    },
+    "RO com placas e parafusos": {
+      // ——— Compacto mão e pé ———
+      "Synthes · Placa 1.3 · Adaption Plate 1.3, reta": { grupo:"Compacto mão e pé", diametro:["1.3"], tamanho:["12 furos · 48 mm"] },
+      "Synthes · Placa 1.3 · T-Adaption Plate 1.3": { grupo:"Compacto mão e pé", diametro:["1.3"], tamanho:["cabeça 3 / haste 8 · 35.5 mm","cabeça 4 / haste 8 · 35.5 mm"] },
+      "Synthes · Placa 1.3 · Y-Adaption Plate 1.3": { grupo:"Compacto mão e pé", diametro:["1.3"], tamanho:["cabeça 3 / haste 8 · 37 mm"] },
+      "Synthes · Placa 1.3 · Strut Plate 1.3": { grupo:"Compacto mão e pé", diametro:["1.3"], tamanho:["8 furos · 19 mm (Ref 1)","8 furos · 19 mm (Ref 2)"] },
+      "Synthes · Parafuso cortical 1.0": { grupo:"Compacto mão e pé", diametro:["1.0"], tamanho:["6","7","8","9","10","11","12","13","14"] },
+      "Synthes · Parafuso cortical 1.3": { grupo:"Compacto mão e pé", diametro:["1.3"], tamanho:["6","7","8","9","10","11","12","13","14","15","16","17","18"] },
+      "Synthes · Placa 1.5 · LCP Reta": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["4 furos · 23 mm","6 furos · 36 mm"] },
+      "Synthes · Placa 1.5 · Adaption": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["6 furos · 29 mm","12 furos · 59 mm"] },
+      "Synthes · Placa 1.5 · T-Plate": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["cabeça 3 / haste 8","cabeça 4 / haste 8"] },
+      "Synthes · Placa 1.5 · Strut": { grupo:"Compacto mão e pé", lado:true, diametro:["1.5"], tamanho:["8 furos"] },
+      "Synthes · Placa 1.5 · Y-Plate": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["cabeça 3 / haste 8"] },
+      "Synthes · Placa 1.5 · Condylar": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["cabeça 2 / haste 6"] },
+      "Synthes · Parafuso locking 1.5": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["6","7","8","9","10","11","12","13","14","15","16","18","20","22","24"] },
+      "Synthes · Parafuso cortical 1.5": { grupo:"Compacto mão e pé", diametro:["1.5"], tamanho:["6","7","8","9","10","11","12","13","14","15","16","18","20","22","24"] },
+      "Synthes · Placa 2.0 · Placa adaptativa": { grupo:"Compacto mão e pé", diametro:["2.0"] },
+      "Synthes · Placa 2.0 · LCP Reta": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["4 furos · 31 mm","5 furos · 38 mm","6 furos · 45 mm","7 furos · 52 mm","8 furos · 59 mm"] },
+      "Synthes · Placa 2.0 · Condylar": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["haste 7 / cabeça 2 · 54 mm"] },
+      "Synthes · Placa 2.0 · T-Plate": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["cabeça 2 / haste 4","cabeça 3 / haste 7"] },
+      "Synthes · Placa 2.0 · Y-Plate": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["cabeça 2 / haste 5"] },
+      "Synthes · Parafuso locking 2.0": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["6","7","8","9","10","11","12","13","14","16","18","20","22","24","26","28","30"] },
+      "Synthes · Parafuso cortical 2.0": { grupo:"Compacto mão e pé", diametro:["2.0"], tamanho:["6","7","8","9","10","11","12","13","14","16","18","20","22","24","26","28","30","32","34","36","38"] },
+      "Synthes · Placa 2.4 · Adaption": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["12 furos · 88 mm"] },
+      "Synthes · Placa 2.4 · T-Plate": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["cabeça 3 / haste 7"] },
+      "Synthes · Placa 2.4 · Reta": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["4 furos","6 furos","8 furos"] },
+      "Synthes · Placa 2.4 · Condylar": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["haste 7 / cabeça 2 · 59 mm"] },
+      "Synthes · Placa 2.4 · Cuboid": { grupo:"Compacto mão e pé", lado:true, diametro:["2.4"] },
+      "Synthes · Parafuso locking 2.4": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["6","7","8","9","10","11","12","13","14","16","18","20","22","24","26","28","30"] },
+      "Synthes · Parafuso cortical 2.4": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["6","7","8","9","10","11","12","13","14","16","18","20","22","24","26","28","30","32","34","36","38","40"] },
+      "Synthes · Parafuso locking VA 2.4 (placa volar)": { grupo:"Compacto mão e pé", diametro:["2.4"], tamanho:["6","7","8","9","10","11","12","13","14","16","18","20","22","24","26","28","30"] },
+      "Synthes · Parafuso cortical 2.7": { grupo:"Compacto mão e pé", diametro:["2.7"], tamanho:["10","12","14","16","18","20","22","24","26","28","30"] },
+      // ——— Pequenos fragmentos ———
+      "Synthes · Placa LCP reta 3.5": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["2 furos · 33 mm","3 furos · 46 mm","4 furos · 59 mm","5 furos · 72 mm","6 furos · 85 mm","7 furos · 98 mm","8 furos · 111 mm","9 furos · 124 mm","10 furos · 137 mm","11 furos · 150 mm","12 furos · 163 mm","13 furos · 176 mm","14 furos · 189 mm","15 furos · 202 mm","16 furos · 215 mm"] },
+      "Synthes · Placa 1/3 cana 3.5": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["2 furos · 33 mm","3 furos · 45 mm","4 furos · 57 mm","5 furos · 57 mm","6 furos · 69 mm","7 furos · 81 mm","8 furos · 93 mm","9 furos · 105 mm","10 furos · 117 mm","12 furos · 141 mm"] },
+      "Synthes · Placa de reconstrução LCP 3.5": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["4 furos · 56 mm","5 furos · 70 mm","6 furos · 84 mm","7 furos · 98 mm","8 furos · 112 mm","9 furos · 126 mm","10 furos · 140 mm","12 furos · 168 mm","14 furos · 196 mm"] },
+      "Synthes · Placa em T LCP 3.5": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["3 furos + 3 furos · 50 mm (ângulo reto)","4 furos + 4 furos · 56 mm (ângulo reto)","T 3 furos, 5 furos · 67 mm (ângulo reto)","T 4 furos, 6 furos · 78 mm (ângulo reto)","T 3 furos, 7 furos · 87 mm (ângulo reto)","T 3 furos, 3 furos · 52 mm (oblíqua direita)","T 3 furos, 4 furos · 63 mm (oblíqua direita)","T 3 furos, 5 furos · 74 mm (oblíqua direita)","T 3 furos, 7 furos · 96 mm (oblíqua direita)","T 3 furos, 3 furos · 52 mm (oblíqua esquerda)","T 3 furos, 4 furos · 63 mm (oblíqua esquerda)","T 3 furos, 5 furos · 74 mm (oblíqua esquerda)","T 3 furos, 7 furos · 96 mm (oblíqua esquerda)"] },
+      "Synthes · Parafuso cortical 3.5 (auto-roscante)": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","45","46","48","50","55","60","65","70","75","80","85","90","95","100","105","110"] },
+      "Synthes · Parafuso locking 3.5": { grupo:"Pequenos fragmentos", diametro:["3.5"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","32","34","35","36","38","40","42","44","45","46","48","50","52","54","55","56","58","60"] },
+      "Synthes · Parafuso esponjoso 4.0 (rosca completa)": { grupo:"Pequenos fragmentos", diametro:["4.0"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","35","40","45","50","60"] },
+      "Synthes · Parafuso esponjoso 4.0 (rosca parcial)": { grupo:"Pequenos fragmentos", diametro:["4.0"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","35","40","45","50"] },
+      // ——— Grandes fragmentos ———
+      "Synthes · Placa LCP estreita 4.5": { grupo:"Grandes fragmentos", diametro:["4.5"], tamanho:["4 furos · 80 mm","5 furos · 98 mm","6 furos · 116 mm","7 furos · 134 mm","8 furos · 152 mm","9 furos · 170 mm","10 furos · 188 mm","11 furos · 206 mm","12 furos · 224 mm","14 furos · 260 mm","16 furos · 296 mm"] },
+      "Synthes · Placa LCP larga 4.5": { grupo:"Grandes fragmentos", diametro:["4.5"], tamanho:["6 furos · 116 mm","7 furos · 134 mm","8 furos · 152 mm","9 furos · 170 mm","10 furos · 188 mm","11 furos · 206 mm","12 furos · 224 mm","14 furos · 260 mm","16 furos · 296 mm"] },
+      "Synthes · Placa em T LCP 4.5": { grupo:"Grandes fragmentos", diametro:["4.5"], tamanho:["T 4 furos · 83 mm","T 6 furos · 115 mm","T 8 furos · 147 mm"] },
+      "Synthes · Parafuso locking 5.0": { grupo:"Grandes fragmentos", diametro:["5.0"], tamanho:["14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50","55","60","65","70","75","80","85","90"] },
+      "Synthes · Parafuso esponjoso 6.5 (rosca completa)": { grupo:"Grandes fragmentos", diametro:["6.5"], tamanho:["20","25","30","35","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110"] },
+      "Synthes · Parafuso esponjoso 6.5 (rosca 16 mm)": { grupo:"Grandes fragmentos", diametro:["6.5"], tamanho:["30","35","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110"] },
+      "Synthes · Parafuso esponjoso 6.5 (rosca 32 mm)": { grupo:"Grandes fragmentos", diametro:["6.5"], tamanho:["45","50","55","60","65","70","75","80","85","90","95","100","110","115","120","125","130","135","140","145","150"] },
+      // ——— Placas anatómicas ———
+      "Synthes · Placa úmero proximal · PHILOS Standard": { grupo:"Placas anatómicas", diametro:["3.5"], tamanho:["3 furos · 90 mm","5 furos · 114 mm"] },
+      "Synthes · Placa úmero proximal · PHILOS longa": { grupo:"Placas anatómicas", diametro:["3.5"], tamanho:["3 furos · 106 mm","4 furos · 124 mm","5 furos · 142 mm","6 furos · 160 mm","7 furos · 178 mm","8 furos · 196 mm","9 furos · 214 mm","10 furos · 232 mm","11 furos · 250 mm","12 furos · 268 mm","13 furos · 286 mm"] },
+      "Synthes · Placa clavícula superior anterior": { grupo:"Placas anatómicas", lado:true, diametro:["3.5"], tamanho:["6 furos · 94 mm","7 furos · 110 mm","8 furos · 120 mm"] },
+      "Synthes · Placa calcâneo LCP 3.5": { grupo:"Placas anatómicas", lado:true, diametro:["3.5"], tamanho:["XS · 64 mm","S · 69 mm","L · 75 mm","XL · 81 mm"] },
+      "Synthes · Placa tíbia distal medial 3.5": { grupo:"Placas anatómicas", lado:true, diametro:["3.5"], tamanho:["4 furos","6 furos","8 furos","10 furos"] },
+      "Synthes · Placa tíbia distal anterolateral 3.5": { grupo:"Placas anatómicas", lado:true, diametro:["3.5"], tamanho:["5 furos · 80 mm","7 furos · 106 mm","9 furos · 132 mm","11 furos · 158 mm","13 furos · 184 mm"] },
+      "Synthes · Placa LCP tíbia proximal 4.5": { grupo:"Placas anatómicas", lado:true, diametro:["4.5"], tamanho:["4 furos · 82 mm","6 furos · 118 mm","8 furos · 154 mm","10 furos · 190 mm","12 furos · 226 mm","14 furos · 262 mm"] },
+      "Synthes · Placa LCP fémur distal 4.5/5.0": { grupo:"Placas anatómicas", lado:true, diametro:["4.5","5.0"], tamanho:["5 furos","7 furos","9 furos","11 furos","13 furos"] },
+      // ——— Acessórios ———
+      "Synthes · Fio K curto (150 mm)": { grupo:"Acessórios", diametro:["0.6","0.8","1.0","1.2","1.4","1.6","1.8","2.0","2.5"], tamanho:["150"] },
+      "Synthes · Fio K longo (280 mm)": { grupo:"Acessórios", diametro:["1.0","1.2","1.4","1.6","1.8","2.0","2.5"], tamanho:["280"] },
+      "Synthes · Fio K de ponta roscada": { grupo:"Acessórios", diametro:["0.8","1.2","2.8"] },
+      "Synthes · Anilha": { grupo:"Acessórios", diametro:["2.7 / 4.0mm","13.0mm"] },
+      "Synthes · Fio de cerclagem com olhal": { grupo:"Acessórios", diametro:["1.0","1.25","1.5"] },
+      "Synthes · Rolo de cerclagem": { grupo:"Acessórios", diametro:["1.0","1.25","1.5"] }
+    },
+    "Parafusos canulados": {
+      // ——— Synthes (stock) ———
+      "Synthes · Canulado 3.5 (rosca parcial)": { grupo:"Synthes (stock)", diametro:["3.5"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50"] },
+      "Synthes · Canulado 3.5 (rosca completa)": { grupo:"Synthes (stock)", diametro:["3.5"], tamanho:["10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50"] },
+      "Synthes · Canulado 7.3 (rosca 16 mm)": { grupo:"Synthes (stock)", diametro:["7.3"], tamanho:["30","35","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110","115","120","125","130","135","140","145","150","155","160","165","170","175","180"] },
+      "Synthes · Canulado 7.3 (rosca 32 mm)": { grupo:"Synthes (stock)", diametro:["7.3"], tamanho:["45","50","55","60","65","70","75","80","85","90","95","100","105","110","115","120","125","130","135","140","145","150","155","160","165","170","175","180"] },
+      "Synthes · Canulado 7.3 (rosca completa)": { grupo:"Synthes (stock)", diametro:["7.3"], tamanho:["20","25","30","35","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110","115","120","125","130","135","140","145","150","155","160","165","170","175","180"] },
+      // ——— Synthes (outros calibres · catálogo) ———
+      "Synthes · Canulado 4.0": { grupo:"Synthes (outros calibres · catálogo)", diametro:["4.0"] },
+      "Synthes · Canulado 4.5 (rosca parcial)": { grupo:"Synthes (outros calibres · catálogo)", diametro:["4.5"], tamanho:["20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50","52","54","56","60","64","68","72","76","80"] },
+      "Synthes · Canulado 4.5 (rosca total)": { grupo:"Synthes (outros calibres · catálogo)", diametro:["4.5"], tamanho:["34","36","38","40","42","44","46","48"] },
+      "Synthes · Canulado 6.5 (rosca 16 mm)": { grupo:"Synthes (outros calibres · catálogo)", diametro:["6.5"], tamanho:["75","80","85","90","95","100","105","110","115","120","125"] },
+      "Synthes · Canulado 6.5 (rosca 32 mm)": { grupo:"Synthes (outros calibres · catálogo)", diametro:["6.5"], tamanho:["105","110","115","120","125","130","135","140"] },
+      "Synthes · Canulado 6.5 (rosca total)": { grupo:"Synthes (outros calibres · catálogo)", diametro:["6.5"], tamanho:["85","90","95","100","105","110","115","120","125","130","140"] },
+      "Synthes · Canulado 7.0": { grupo:"Synthes (outros calibres · catálogo)", diametro:["7.0"], tamanho:["20","25","30","35","40","45","50","55","60","65","70","75","80","85","90","95","100","105","110","115","120","125","130"] },
+      // ——— Arthrex ———
+      "Arthrex · Canulado 7.0 (rosca parcial 20 mm)": { grupo:"Arthrex", diametro:["7.0"] },
+      "Arthrex · Canulado 7.0 (rosca parcial 36 mm)": { grupo:"Arthrex", diametro:["7.0"] },
+      "Arthrex · Canulado 7.0 (rosca total)": { grupo:"Arthrex", diametro:["7.0"] }
+    }
+  },
+
+  // COMPONENTES sugeridos por dispositivo — edita à vontade (o campo também aceita texto livre)
+  componentes: {
+    'Prótese total da anca': ['Haste femoral','Cabeça femoral','Cúpula acetabular','Insert / liner','Parafuso de acetábulo','Cimento','Restritor de Cimento'],
+    'Prótese total do ombro': ['Haste umeral','Cabeça umeral','Glenosfera','Baseplate','Componente glenoideu','Insert / polietileno','Parafuso'],
+    'Hemiartroplastia da anca': ['Haste femoral','Cabeça bipolar','Cabeça unipolar','Cabeça femoral','Cimento','Restritor Cimento']
+  },
+  // DIÂMETRO e TAMANHO sugeridos por dispositivo. '*' = sugestões para todos os dispositivos.
+  // São EXEMPLOS: troca pelos valores que usas. O campo também aceita texto livre.
+  diametros: {
+    '*': [],
+    'Parafuso': ['3.5','4.5','5.0','6.5'],
+    'Parafuso cefálico': ['6.5','7.3'],
+    'Prótese total da anca': ['28','32','36'],
+    'Hemiartroplastia da anca': ['40','42','44','46','48','50','52','54']
+  },
+  tamanhos: {
+    '*': [],
+    'Parafuso': ['16','20','24','28','32','36','40','50','60'],
+    'Prótese total da anca': ['S','M','L','XL'],
+    'Prótese total do ombro': ['S','M','L']
+  },
+  campos: ['dispositivo','componente','lado','diametro','tamanho','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
+  // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
+  dispositivos: [
+    'Encavilhamento do fémur','Encavilhamento da tíbia','Encavilhamento do úmero','RO com placas e parafusos','Parafusos canulados',
+    'Âncora','Parafuso cefálico','Cimento', 'Vertebroplastia', 'Fio K',
+    'Prótese total da anca',
+    'Prótese total do ombro',
+    'Hemiartroplastia da anca',
+    'Outro',
+  ],
+  tentativas: 3,          // repetições se falhar o envio
+  storagePrefix: 'implantes.'
+};
+
+/* ===== Utilitários ===== */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(CONFIG.storagePrefix+k); return v==null?d:JSON.parse(v);}catch(e){return d} },
+  set(k,v){ try{ localStorage.setItem(CONFIG.storagePrefix+k, JSON.stringify(v)); }catch(e){} }
+};
+const hoje = () => new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function msg(texto, tipo='ok', alvo='msgs'){
+  const d=document.createElement('div'); d.className='m-'+tipo; d.textContent=texto;
+  $(alvo).appendChild(d);
+}
+function limparMsgs(){ $('msgs').innerHTML=''; }
+
+/* ===== Parser GS1 / UDI ===== */
+function checkGtin(g){
+  if(!/^\d{14}$/.test(g)) return false;
+  let s=0; for(let i=0;i<13;i++) s+=(+g[i])*(i%2===0?3:1);
+  return (10 - s%10)%10 === +g[13];
+}
+function dataGS1(yymmdd){
+  const yy=+yymmdd.slice(0,2), mm=+yymmdd.slice(2,4); let dd=+yymmdd.slice(4,6);
+  const ano = 2000+yy;
+  if(mm<1||mm>12) return null;
+  if(dd===0) dd=new Date(ano,mm,0).getDate(); // dia 00 = fim do mês
+  const d=new Date(ano,mm-1,dd);
+  if(d.getMonth()!==mm-1) return null;
+  return `${ano}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+}
+function parseGS1(raw){
+  const r={}, avisos=[];
+  let s=raw.trim();
+  if(/^\+/.test(s)){ avisos.push('Código HIBC detectado — não é GS1, preenche à mão.'); return {r,avisos}; }
+  s=s.replace(/^\]d2|^\]C1|^\]Q3/,'');
+  const fixos={'01':14,'11':6,'17':6,'15':6,'13':6,'00':18};
+  const vars={'10':20,'21':20};
+  if(s.includes('(')){ // formato com parênteses
+    const re=/\((\d{2,4})\)([^(]*)/g; let m;
+    while((m=re.exec(s))) r[m[1]]=m[2].replace(/\x1d/g,'');
+  } else {
+    let i=0;
+    while(i<s.length){
+      if(s[i]==='\x1d'){i++;continue}
+      const ai=s.slice(i,i+2); i+=2;
+      if(fixos[ai]){ r[ai]=s.slice(i,i+fixos[ai]); i+=fixos[ai]; }
+      else if(vars[ai]){
+        let j=s.indexOf('\x1d',i); if(j<0) j=Math.min(s.length,i+vars[ai]);
+        r[ai]=s.slice(i,j); i=j;
+      } else { r.__resto=s.slice(i-2); avisos.push('Identificador GS1 desconhecido: '+ai); break; }
+    }
+  }
+  if(!r['01'] && !r['10'] && !r['21']) avisos.push('Não reconheci um código GS1.');
+  return {r,avisos};
+}
+function aplicar(raw){
+  limparMsgs();
+  const {r,avisos}=parseGS1(raw);
+  if(r['01']){ $('gtin').value=r['01'];
+    if(!checkGtin(r['01'])) avisos.push('GTIN com dígito de controlo inválido.'); }
+  if(r['10']) $('lote').value=r['10'];
+  if(r['21']) $('serie').value=r['21'];
+  if(r['17']){ const d=dataGS1(r['17']); if(d){ $('validade').value=d; if(d<hoje()) avisos.push('Implante fora de validade!'); } else avisos.push('Data de validade inválida.'); }
+  if(r['11']){ const d=dataGS1(r['11']); if(d) $('fabrico').value=d; else avisos.push('Data de fabrico inválida.'); }
+  if(r.__resto) $('mais').value=r.__resto;
+  recordar(true);
+  avisos.forEach(a=>msg(a,'warn'));
+  if(r['01']||r['10']||r['21']) msg('Código lido.','ok');
+  if($('auto').checked && !avisos.some(a=>/inválid|fora de validade/.test(a))) guardar();
+}
+
+/* Memoriza dispositivo/diâmetro/tamanho por GTIN */
+function recordar(carregar){
+  const g=$('gtin').value; if(!g) return;
+  const mem=store.get('mem',{});
+  if(carregar){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value}); } }
+  else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value}; store.set('mem',mem); }
+}
+
+/* ===== Leitura: câmara / foto / manual ===== */
+let stream=null, loop=null;
+const detector = ('BarcodeDetector' in window)
+  ? new BarcodeDetector({formats:['data_matrix','qr_code','code_128','ean_13']}) : null;
+async function abrirCamara(){
+  if(!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg('A câmara em direto só funciona com a página em https (ex.: GitHub Pages), não a partir do ficheiro guardado no telemóvel. Abri a câmara do telemóvel para tirares foto ao código.','warn');
+    $('foto').click(); return;
+  }
+  if(!detector){ msg('Este navegador não lê códigos pela câmara. Usa «Tirar foto» ou escreve o código.','warn'); return; }
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+    const v=$('video'); v.srcObject=stream; v.style.display='block'; await v.play();
+    $('btnCam').textContent='Fechar câmara';
+    loop=setInterval(async()=>{
+      try{ const c=await detector.detect(v); if(c.length){ fecharCamara(); aplicar(c[0].rawValue); } }catch(e){}
+    },300);
+  }catch(e){
+    const n=e&&e.name;
+    const t = n==='NotAllowedError' ? 'Permissão da câmara negada. Nas definições do navegador (cadeado junto ao endereço) permite a câmara e tenta de novo.'
+            : n==='NotFoundError' ? 'Não foi encontrada nenhuma câmara.'
+            : n==='NotReadableError' ? 'A câmara está a ser usada por outra aplicação. Fecha-a e tenta de novo.'
+            : 'Não consegui abrir a câmara: '+(e&&e.message||e);
+    msg(t+' Podes usar «Tirar foto».','err');
+  }
+}
+function fecharCamara(){
+  clearInterval(loop); if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null;
+  $('video').style.display='none'; $('btnCam').textContent='Abrir câmara';
+}
+$('btnCam').onclick=()=> stream?fecharCamara():abrirCamara();
+$('btnFoto').onclick=()=> $('foto').click();
+$('foto').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!detector){ msg('Sem suporte para ler a foto neste navegador. Escreve o código.','warn'); return; }
+  try{ const bmp=await createImageBitmap(f); const c=await detector.detect(bmp);
+    if(c.length) aplicar(c[0].rawValue); else msg('Não encontrei nenhum código na foto.','warn');
+  }catch(err){ msg('Erro a ler a foto: '+err.message,'err'); }
+  e.target.value='';
+};
+$('manual').addEventListener('keydown',e=>{ if(e.key==='Enter'){ aplicar($('manual').value); $('manual').value=''; }});
+
+/* ===== Cirurgia & lista ===== */
+let lista = store.get('lista',[]);
+function desenhar(){
+  const ul=$('lista'); ul.innerHTML='';
+  lista.forEach((it,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<div><b></b><small></small></div><button class="danger">✕</button>`;
+    li.querySelector('b').textContent=[it.dispositivo,it.componente,it.lado,it.diametro,it.tamanho].filter(Boolean).join(' · ')||'(sem descrição)';
+    li.querySelector('small').textContent=`Lote ${it.lote||'—'} · Val. ${it.validade||'—'}${it.enviado?' · ✓ enviado':' · por enviar — toca para editar'}`;
+    if(!it.enviado){ // toca para voltar a pôr no formulário e corrigir
+      li.querySelector('div').style.cursor='pointer';
+      li.querySelector('div').onclick=()=>{
+        carregar(it); CONFIG.campos.forEach(c=>{ if(!['dispositivo','componente','diametro','tamanho'].includes(c)) def(c,it[c]||''); });
+        lista.splice(i,1); store.set('lista',lista); desenhar(); $('s-implante').scrollIntoView({behavior:'smooth'});
+      };
+    }
+    li.querySelector('button').onclick=()=>{ lista.splice(i,1); store.set('lista',lista); desenhar(); };
+    ul.appendChild(li);
+  });
+  $('vazio').style.display=lista.length?'none':'block';
+}
+$('btnHoje').onclick=()=> $('data').value=hoje();
+$('btnNova').onclick=()=>{ lista=[]; store.set('lista',lista); $('nsc').value=''; $('data').value=hoje(); limparForm(); desenhar(); };
+$('btnCancelar').onclick=()=>{ if(confirm('Apagar a lista desta cirurgia?')){ lista=[]; store.set('lista',lista); desenhar(); } };
+function limparForm(){ CONFIG.campos.forEach(c=>$(c).value=''); limparMsgs(); sugerirComponentes(); }
+$('btnLimpar').onclick=limparForm;
+$('gtin').addEventListener('change',()=>recordar(true));
+
+/* ===== Guardar no Google Sheets (Apps Script) ===== */
+function registo(){
+  const o={nsc:$('nsc').value.trim(), dataCirurgia:$('data').value};
+  CONFIG.campos.forEach(c=>o[c]=$(c).value.trim());
+  return o;
+}
+async function enviar(payload){
+  const url=$('url').value.trim(); if(!url) throw new Error('Falta o endereço nas Definições.');
+  let ultimo;
+  for(let t=1;t<=CONFIG.tentativas;t++){
+    try{
+      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({chave:$('chave').value,...payload})});
+      const j=await res.json(); if(j.ok===false) throw new Error(j.erro||'Recusado pelo servidor.');
+      return j;
+    }catch(e){ ultimo=e; await new Promise(r=>setTimeout(r,800*t)); }
+  }
+  throw ultimo;
+}
+async function guardar(){
+  const r=registo();
+  if(!r.nsc){ msg('Preenche o NSC.','err'); return; }
+  if(!r.lote && !r.gtin){ msg('Faltam dados do implante.','err'); return; }
+  if($('boxLado').style.display!=='none' && !r.lado){ msg('Escolhe o lado (direito, esquerdo ou standard).','err'); return; }
+  recordar(false);
+  const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); desenhar();
+  try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('Guardado na folha.','ok'); }
+  catch(e){ msg('Não enviado ('+e.message+'). Fica na lista.','err'); }
+  store.set('lista',lista); desenhar();
+  limparForm2();
+}
+function limparForm2(){ CONFIG.campos.forEach(c=>{ if(c!=='dispositivo') $(c).value=''; }); sugerirComponentes(); } // mantém o dispositivo para o componente seguinte
+$('btnGuardar').onclick=guardar;
+
+/* ===== Definições ===== */
+['url','chave'].forEach(k=>{ $(k).value=store.get(k,''); $(k).onchange=()=>store.set(k,$(k).value); });
+$('auto').checked=store.get('auto',false); $('auto').onchange=()=>store.set('auto',$('auto').checked);
+$('btnLink').onclick=async()=>{
+  const l=location.origin+location.pathname+'#u='+encodeURIComponent($('url').value)+'&k='+encodeURIComponent($('chave').value);
+  try{ await navigator.clipboard.writeText(l); $('defmsg').innerHTML='<div class="m-ok">Ligação copiada.</div>'; }
+  catch(e){ prompt('Copia a ligação:',l); }
+};
+$('btnTeste').onclick=async()=>{
+  try{ await enviar({acao:'teste'}); $('defmsg').innerHTML='<div class="m-ok">Ligação OK.</div>'; }
+  catch(e){ $('defmsg').innerHTML='<div class="m-err">Falhou: '+e.message+'</div>'; }
+};
+// ligação de instalação: #u=...&k=...
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('u')){ $('url').value=h.get('u'); store.set('url',h.get('u')); }
+  if(h.get('k')){ $('chave').value=h.get('k'); store.set('chave',h.get('k')); }
+  if(h.get('u')) history.replaceState(null,'',location.pathname);
+})();
+
+/* ===== Lista de dispositivos (fixa + adicionados na app) ===== */
+const ADD='__add__';
+function montarDispositivos(escolher){
+  const extra=store.get('dispExtra',[]);
+  const todos=[...CONFIG.dispositivos.filter(x=>x!=='Outro'),...extra].sort((a,b)=>a.localeCompare(b,'pt',{sensitivity:'base'}));
+  if(CONFIG.dispositivos.includes('Outro')) todos.push('Outro');
+  const sel=$('dispositivo'); sel.innerHTML='';
+  const add=(v,t)=>{const o=document.createElement('option'); o.value=v; o.textContent=t; sel.appendChild(o);};
+  add('','— escolher —');
+  todos.forEach(x=>add(x,x));
+  add(ADD,'+ Adicionar novo…');
+  sel.value=escolher||'';
+  sugerirComponentes();
+}
+function sugerirComponentes(){ ['componente','diametro','tamanho'].forEach(montarSelect); atualizarLado(); }
+// mostra o campo Lado só nos dispositivos com lado:true (cavilhas)
+function atualizarLado(){
+  const d=$('dispositivo').value, c=$('componente').value;
+  const cfg=((CONFIG.procedimentos[d]||{})[c]||{}).lado, mostra=!!cfg;
+  $('boxLado').style.display=mostra?'block':'none';
+  if(!mostra) $('lado').value='';
+  else if(typeof cfg==='string' && !$('lado').value) $('lado').value=cfg;
+}
+function limparSub(){ ['componente','diametro','tamanho','lado'].forEach(c=>$(c).value=''); }
+function chaveExtra(campo){
+  const d=$('dispositivo').value, c=$('componente').value;
+  return campo==='componente' ? 'componente|'+d : campo+'|'+d+'|'+c;
+}
+// opções de cada caixa: as da CONFIG + as que adicionaste na app
+function opcoes(campo){
+  const d=$('dispositivo').value, c=$('componente').value;
+  const proc=CONFIG.procedimentos[d]||{};
+  const novos=store.get('extra3',{})[chaveExtra(campo)]||[];
+  let base, antigos;
+  if(campo==='componente'){
+    base=[...Object.keys(proc),...(CONFIG.componentes[d]||[])];
+    antigos=store.get('compExtra',{})[d]||[];
+  } else {
+    const dedicado=(proc[c]&&proc[c][campo])||[];
+    base=dedicado.length ? dedicado : [...(CONFIG[campo+'s'][d]||[]),...(CONFIG[campo+'s']['*']||[])];
+    antigos=store.get('medExtra',{})[campo+'|'+d]||[];
+  }
+  return [...new Set([...base,...antigos,...novos])];
+}
+function montarSelect(campo){
+  const el=$(campo), atual=el.value; el.innerHTML='';
+  const add=(v,t,pai)=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; (pai||el).appendChild(o); };
+  add('','— escolher —');
+  const grupos={};
+  opcoes(campo).forEach(v=>{
+    const g=campo==='componente' ? (((CONFIG.procedimentos[$('dispositivo').value]||{})[v]||{}).grupo) : null;
+    if(!g){ add(v,v); return; }
+    if(!grupos[g]){ const og=document.createElement('optgroup'); og.label=g; el.appendChild(og); grupos[g]=og; }
+    add(v,v,grupos[g]);
+  });
+  add(ADD,'+ Adicionar novo…');
+  def(campo,atual===ADD?'':atual);
+}
+// põe um valor num campo; se for uma caixa de escolha sem esse valor, cria-o
+function def(id,v){
+  const el=$(id);
+  if(el.tagName==='SELECT' && v && ![...el.options].some(o=>o.value===v)){
+    const o=document.createElement('option'); o.value=v; o.textContent=v; el.insertBefore(o,el.lastElementChild);
+  }
+  el.value=v;
+}
+// preenche procedimento + dispositivo + diâmetro + tamanho pela ordem certa
+function carregar(o){
+  limparSub(); def('dispositivo',o.dispositivo||'');
+  montarSelect('componente'); def('componente',o.componente||'');
+  atualizarLado(); if(o.lado) $('lado').value=o.lado;
+  montarSelect('diametro'); montarSelect('tamanho');
+  def('diametro',o.diametro||''); def('tamanho',o.tamanho||'');
+}
+// «+ Adicionar novo…»: guarda o valor para este procedimento/dispositivo
+function adicionar(campo){
+  const txt={componente:'Novo dispositivo / componente:',diametro:'Novo diâmetro:',tamanho:'Novo tamanho:'}[campo];
+  const v=(prompt(txt)||'').trim();
+  if(v){
+    const m=store.get('extra3',{}), k=chaveExtra(campo);
+    if(!(m[k]||[]).includes(v)){ (m[k]=m[k]||[]).push(v); store.set('extra3',m); }
+  }
+  $(campo).value=''; montarSelect(campo);
+  if(v){
+    def(campo,v);
+    if(campo==='componente'){ $('diametro').value=''; $('tamanho').value=''; montarSelect('diametro'); montarSelect('tamanho'); $('lado').value=''; atualizarLado(); }
+  }
+}
+['componente','diametro','tamanho'].forEach(campo=>$(campo).addEventListener('change',e=>{
+  if(e.target.value===ADD){ adicionar(campo); return; }
+  if(campo==='componente'){ $('diametro').value=''; $('tamanho').value=''; montarSelect('diametro'); montarSelect('tamanho'); $('lado').value=''; atualizarLado(); }
+}));
+$('dispositivo').addEventListener('change',e=>{
+  if(e.target.value!==ADD){ limparSub(); sugerirComponentes(); return; }
+  const n=(prompt('Nome do novo procedimento / tipo de implante:')||'').trim();
+  const extra=store.get('dispExtra',[]);
+  if(n && ![...CONFIG.dispositivos,...extra].some(x=>x.toLowerCase()===n.toLowerCase())){ extra.push(n); store.set('dispExtra',extra); }
+  limparSub(); montarDispositivos(n);
+});
+montarDispositivos();
+
+/* ===== Arranque ===== */
+$('data').value=hoje();
+desenhar();
+
+/* ===== Apps Script (cola em script.google.com e publica como app web) =====
+const CHAVE='troca-isto';
+function doPost(e){
+  const d=JSON.parse(e.postData.contents);
+  if(d.chave!==CHAVE) return out({ok:false,erro:'Chave errada'});
+  if(d.acao==='teste') return out({ok:true});
+  const r=d.registo, sh=SpreadsheetApp.getActiveSheet();
+  sh.appendRow([new Date(),r.nsc,r.dataCirurgia,r.dispositivo,r.componente,r.lado,r.diametro,r.tamanho,r.lote,r.validade,r.gtin,r.serie,r.fabrico,r.mais,r.notas]);
+  return out({ok:true});
+}
+function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
+*/
+</script>
+</body>
+</html>
