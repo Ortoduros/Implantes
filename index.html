@@ -403,10 +403,10 @@ function aplicar(raw){
 }
 
 /* Memoriza dispositivo/diâmetro/tamanho por GTIN */
-function recordar(carregar){
+function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(carregar){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value}); } }
+  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value}; store.set('mem',mem); }
 }
 
