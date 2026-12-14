@@ -566,7 +566,7 @@ async function guardar(){
   if($('boxLado').style.display!=='none' && !r.lado){ msg('Escolhe o lado (direito, esquerdo ou standard).','err'); return; }
   recordar(false);
   const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); desenhar();
-  try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('Guardado na folha.','ok'); }
+  try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('✓ Guardado na folha ('+lista.length+'.º desta cirurgia): '+([r.componente,r.lado,r.diametro,r.tamanho].filter(Boolean).join(' · ')||r.dispositivo)+(r.referencia?' · Ref. '+r.referencia:'')+' · Lote '+(r.lote||'—'),'ok'); }
   catch(e){ msg('Não enviado ('+e.message+'). Fica na lista.','err'); }
   store.set('lista',lista); desenhar();
   limparForm2();
