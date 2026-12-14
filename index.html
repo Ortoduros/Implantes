@@ -426,7 +426,7 @@ function parseGS1(raw){
   let s=raw.trim();
   if(/^\+/.test(s)){ avisos.push('Código HIBC detectado — não é GS1, preenche à mão.'); return {r,avisos}; }
   s=s.replace(/^\]d2|^\]C1|^\]Q3/,'');
-  const fixos={'01':14,'11':6,'17':6,'15':6,'13':6,'00':18};
+  const fixos={'01':14,'02':14,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6,'00':18,'20':2};
   const vars={'10':20,'21':20};
   if(s.includes('(')){ // formato com parênteses
     const re=/\((\d{2,4})\)([^(]*)/g; let m;
