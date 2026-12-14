@@ -466,7 +466,7 @@ function aplicar(raw){
 function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componenteLivre').value.trim()||$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
