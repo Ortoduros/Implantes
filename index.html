@@ -295,29 +295,65 @@ const CONFIG = {
       "Arthrex · Canulado 7.0 (rosca parcial 20 mm)": { grupo:"Arthrex", diametro:["7.0"] },
       "Arthrex · Canulado 7.0 (rosca parcial 36 mm)": { grupo:"Arthrex", diametro:["7.0"] },
       "Arthrex · Canulado 7.0 (rosca total)": { grupo:"Arthrex", diametro:["7.0"] }
+    },
+    "Hemiartroplastia da anca": {
+      "Enovis H-MAX S · Haste não cimentada · offset standard 134°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX S · Haste não cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX C · Haste cimentada · offset standard 134°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX C · Haste cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis Cabeça bipolar · aço": { grupo:"Cabeça bipolar", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58"], tamanho:["28"] },
+      "Enovis Cabeça bipolar · CoCrMo": { grupo:"Cabeça bipolar", tamanho:["22.2", "28"] },
+      "Cimento": { grupo:"Outros" },
+      "Restritor de cimento": { grupo:"Outros" }
+    },
+    "Prótese total da anca": {
+      "Enovis H-MAX S · Haste não cimentada · offset standard 134°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX S · Haste não cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX C · Haste cimentada · offset standard 134°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis H-MAX C · Haste cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
+      "Enovis Cabeça femoral": { grupo:"Cabeça", diametro:["28", "32", "36", "40"] , tamanho:["S","M","L","XL","XXL","XXXL"] },
+      "Enovis Delta TT · Cúpula acetabular (cup)": { grupo:"Cúpula Delta TT" },
+      "Enovis Delta · Liner neutro": { grupo:"Cúpula Delta TT", diametro:["28", "32", "36"] },
+      "Enovis Delta · Liner high wall": { grupo:"Cúpula Delta TT", diametro:["28", "32", "36"] },
+      "Enovis Delta · Liner protruded": { grupo:"Cúpula Delta TT", diametro:["28", "32", "36"] },
+      "Enovis Delta · Liner dual mobility": { grupo:"Cúpula Delta TT", diametro:["40", "42"] },
+      "Enovis Delta · Liner cerâmica BIOLOX delta": { grupo:"Cúpula Delta TT", diametro:["28", "32", "36", "40"] },
+      "Enovis Delta TT · Parafuso de cúpula": { grupo:"Cúpula Delta TT" },
+      "Cúpula Müller": { grupo:"Cúpula Müller" },
+      "Cúpula Müller · Inserto (liner)": { grupo:"Cúpula Müller" },
+      "Cúpula Müller · Parafuso": { grupo:"Cúpula Müller" },
+      "Cimento": { grupo:"Outros" },
+      "Restritor de cimento": { grupo:"Outros" }
+    },
+    "Prótese total do ombro": {
+      "Enovis SMR · Haste cimentada": { grupo:"Úmero" },
+      "Enovis SMR · Haste não cimentada (finned)": { grupo:"Úmero" },
+      "Enovis SMR · Haste curta": { grupo:"Úmero" },
+      "Enovis SMR · Corpo umeral": { grupo:"Úmero" },
+      "Enovis SMR · Corpo umeral reverso 140°": { grupo:"Úmero" },
+      "Enovis SMR · Adaptador / conector": { grupo:"Úmero" },
+      "Enovis SMR · Cabeça umeral": { grupo:"Úmero" },
+      "Enovis SMR · Glenóide (anatómica)": { grupo:"Glenoide" },
+      "Enovis SMR · Metaglene / baseplate": { grupo:"Glenoide" },
+      "Enovis SMR · Parafuso de glenoide": { grupo:"Glenoide" },
+      "Enovis SMR · Glenosfera Reverse HP": { grupo:"Reverse", diametro:["40"] },
+      "Enovis SMR · Liner reverso": { grupo:"Reverse" },
+      "Cimento": { grupo:"Outros" }
     }
   },
 
   // COMPONENTES sugeridos por dispositivo — edita à vontade (o campo também aceita texto livre)
-  componentes: {
-    'Prótese total da anca': ['Haste femoral','Cabeça femoral','Cúpula acetabular','Insert / liner','Parafuso de acetábulo','Cimento','Restritor de Cimento'],
-    'Prótese total do ombro': ['Haste umeral','Cabeça umeral','Glenosfera','Baseplate','Componente glenoideu','Insert / polietileno','Parafuso'],
-    'Hemiartroplastia da anca': ['Haste femoral','Cabeça bipolar','Cabeça unipolar','Cabeça femoral','Cimento','Restritor Cimento']
-  },
+  componentes: {},
   // DIÂMETRO e TAMANHO sugeridos por dispositivo. '*' = sugestões para todos os dispositivos.
   // São EXEMPLOS: troca pelos valores que usas. O campo também aceita texto livre.
   diametros: {
     '*': [],
     'Parafuso': ['3.5','4.5','5.0','6.5'],
-    'Parafuso cefálico': ['6.5','7.3'],
-    'Prótese total da anca': ['28','32','36'],
-    'Hemiartroplastia da anca': ['40','42','44','46','48','50','52','54']
+    'Parafuso cefálico': ['6.5','7.3']
   },
   tamanhos: {
     '*': [],
-    'Parafuso': ['16','20','24','28','32','36','40','50','60'],
-    'Prótese total da anca': ['S','M','L','XL'],
-    'Prótese total do ombro': ['S','M','L']
+    'Parafuso': ['16','20','24','28','32','36','40','50','60']
   },
   campos: ['dispositivo','componente','lado','diametro','tamanho','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
   // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
