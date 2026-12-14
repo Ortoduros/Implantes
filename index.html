@@ -379,6 +379,12 @@ const CONFIG = {
     '*': [],
     'Parafuso': ['16','20','24','28','32','36','40','50','60']
   },
+  // GTIN conhecidos: ao ler o código, preenche logo o procedimento, componente, tamanho e referência
+  gtins: {
+    "07611819461802": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"5.0 x 5.0 x 10.0 mm", referencia:"07.720.042S" },
+    "07611819461819": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"12.5 x 12.5 x 10.0 mm", referencia:"07.720.045S" },
+    "07611819461826": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"20 x 20 x 10.0 mm", referencia:"07.720.047S" }
+  },
   campos: ['dispositivo','componente','lado','diametro','tamanho','referencia','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
   // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
   dispositivos: [
@@ -466,7 +472,7 @@ function aplicar(raw){
 function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+  if(ler){ const m=CONFIG.gtins[g]||mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componenteLivre').value.trim()||$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
