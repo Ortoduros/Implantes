@@ -74,6 +74,8 @@ li small{display:block;color:var(--muted)}
     <div><label for="diametro">Diâmetro</label><select id="diametro"></select></div>
     <div><label for="tamanho">Tamanho</label><select id="tamanho"></select></div>
   </div>
+  <label for="referencia">Referência</label>
+  <input id="referencia" placeholder="Ex.: 35.00.29-125" autocomplete="off">
   <div class="row">
     <div><label for="lote">Lote</label><input id="lote"></div>
     <div><label for="validade">Validade</label><input id="validade" type="date"></div>
@@ -303,6 +305,8 @@ const CONFIG = {
       "Enovis H-MAX C · Haste cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"] },
       "Enovis Cabeça bipolar · aço": { grupo:"Cabeça bipolar", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58"], tamanho:["28"] },
       "Enovis Cabeça bipolar · CoCrMo": { grupo:"Cabeça bipolar", tamanho:["22.2", "28"] },
+      "JRI Furlong · Haste cimentada hemiartroplastia (127°)": { grupo:"JRI", tamanho:["XXS · 125 mm", "XS · 134 mm", "S · 140 mm", "M · 145 mm", "L · 150 mm"] },
+      "JRI · Cabeça fisiológica": { grupo:"JRI", diametro:["39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "56", "58"] },
       "Cimento": { grupo:"Outros" },
       "Restritor de cimento": { grupo:"Outros" }
     },
@@ -322,6 +326,18 @@ const CONFIG = {
       "Cúpula Müller": { grupo:"Cúpula Müller" },
       "Cúpula Müller · Inserto (liner)": { grupo:"Cúpula Müller" },
       "Cúpula Müller · Parafuso": { grupo:"Cúpula Müller" },
+      "Zimmer Müller · Haste cimentada standard (Protasul CoCr)": { grupo:"Zimmer", tamanho:["7.5","8.75","10.0","11.25","12.5","13.75","15.0","16.25","17.5"] },
+      "Zimmer Durasul · Cúpula acetabular Müller (cimentada)": { grupo:"Zimmer", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64"], tamanho:["cabeça 28", "cabeça 32", "cabeça 36"] },
+      "Zimmer Protasul · Cabeça CoCr 12/14": { grupo:"Zimmer", diametro:["28", "32", "36"], tamanho:["-4 (S)", "0 (M)", "+4 (L)", "+8 (XL)"] },
+      "Zimmer Cable-Ready · Placa GTR integral curta (2 cabos)": { grupo:"Zimmer Cable-Ready",  },
+      "Zimmer Cable-Ready · Placa GTR integral longa (4 cabos)": { grupo:"Zimmer Cable-Ready",  },
+      "Zimmer Cable-Ready · Placa GTR extended 4 furos (4 cabos)": { grupo:"Zimmer Cable-Ready",  },
+      "Zimmer Cable-Ready · Placa GTR extended 5 furos (4 cabos)": { grupo:"Zimmer Cable-Ready",  },
+      "Zimmer Cable-Ready · Placa reta diafisária (bone plate)": { grupo:"Zimmer Cable-Ready", tamanho:["6 furos · 187 mm", "8 furos · 246 mm", "10 furos · 305 mm"] },
+      "Zimmer Cable-Ready · Cabo inox para placa óssea (bone plate)": { grupo:"Zimmer Cable-Ready", diametro:["1.8"] },
+      "Zimmer Cable-Ready · Cabo GTR CoCr": { grupo:"Zimmer Cable-Ready", diametro:["1.8"] },
+      "Zimmer Cable-Ready · Cabo GTR longa para placa distal": { grupo:"Zimmer Cable-Ready", diametro:["1.8"], tamanho:["635"] },
+      "Zimmer Cable-Ready · Cabo de cerclagem com crimp": { grupo:"Zimmer Cable-Ready", diametro:["1.8"] },
       "Cimento": { grupo:"Outros" },
       "Restritor de cimento": { grupo:"Outros" }
     },
@@ -355,7 +371,7 @@ const CONFIG = {
     '*': [],
     'Parafuso': ['16','20','24','28','32','36','40','50','60']
   },
-  campos: ['dispositivo','componente','lado','diametro','tamanho','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
+  campos: ['dispositivo','componente','lado','diametro','tamanho','referencia','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
   // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
   dispositivos: [
     'Encavilhamento do fémur','Encavilhamento da tíbia','Encavilhamento do úmero','RO com placas e parafusos','Parafusos canulados',
@@ -442,8 +458,8 @@ function aplicar(raw){
 function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value}); } }
-  else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value}; store.set('mem',mem); }
+  if(ler){ const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:m.componente||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+  else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
 /* ===== Leitura: câmara / foto / manual ===== */
@@ -496,7 +512,7 @@ function desenhar(){
     const li=document.createElement('li');
     li.innerHTML=`<div><b></b><small></small></div><button class="danger">✕</button>`;
     li.querySelector('b').textContent=[it.dispositivo,it.componente,it.lado,it.diametro,it.tamanho].filter(Boolean).join(' · ')||'(sem descrição)';
-    li.querySelector('small').textContent=`Lote ${it.lote||'—'} · Val. ${it.validade||'—'}${it.enviado?' · ✓ enviado':' · por enviar — toca para editar'}`;
+    li.querySelector('small').textContent=`${it.referencia?'Ref. '+it.referencia+' · ':''}Lote ${it.lote||'—'} · Val. ${it.validade||'—'}${it.enviado?' · ✓ enviado':' · por enviar — toca para editar'}`;
     if(!it.enviado){ // toca para voltar a pôr no formulário e corrigir
       li.querySelector('div').style.cursor='pointer';
       li.querySelector('div').onclick=()=>{
@@ -642,6 +658,7 @@ function carregar(o){
   atualizarLado(); if(o.lado) $('lado').value=o.lado;
   montarSelect('diametro'); montarSelect('tamanho');
   def('diametro',o.diametro||''); def('tamanho',o.tamanho||'');
+  if(o.referencia!==undefined) $('referencia').value=o.referencia||'';
 }
 // «+ Adicionar novo…»: guarda o valor para este procedimento/dispositivo
 function adicionar(campo){
@@ -676,12 +693,13 @@ desenhar();
 
 /* ===== Apps Script (cola em script.google.com e publica como app web) =====
 const CHAVE='troca-isto';
+const ID='ID_DA_PLANILHA';
 function doPost(e){
   const d=JSON.parse(e.postData.contents);
   if(d.chave!==CHAVE) return out({ok:false,erro:'Chave errada'});
   if(d.acao==='teste') return out({ok:true});
-  const r=d.registo, sh=SpreadsheetApp.getActiveSheet();
-  sh.appendRow([new Date(),r.nsc,r.dataCirurgia,r.dispositivo,r.componente,r.lado,r.diametro,r.tamanho,r.lote,r.validade,r.gtin,r.serie,r.fabrico,r.mais,r.notas]);
+  const r=d.registo, sh=SpreadsheetApp.openById(ID).getSheets()[0];
+  sh.appendRow([new Date(),r.nsc,r.dataCirurgia,r.dispositivo,r.componente,r.lado,r.diametro,r.tamanho,r.referencia,r.lote,r.validade,r.gtin,r.serie,r.fabrico,r.mais,r.notas]);
   return out({ok:true});
 }
 function out(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
