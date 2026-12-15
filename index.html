@@ -496,7 +496,9 @@ function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
   if(ler){ const bi=CONFIG.gtins[g]; if(bi){ carregar({dispositivo:bi.dispositivo,componente:bi.componente,diametro:bi.diametro||'',tamanho:bi.tamanho||'',referencia:bi.referencia||''}); return; }
-    const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+    const m=mem[g], cur=$('dispositivo').value;
+    if(m && cur && m.dispositivo && m.dispositivo!==cur){ msg('Este código já foi registado como «'+m.dispositivo+'». Mantive «'+cur+'», que escolheste.','warn'); return; }
+    if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componenteLivre').value.trim()||$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
@@ -607,7 +609,7 @@ async function guardar(){
   store.set('lista',lista); desenhar();
   limparForm2();
 }
-function limparForm2(){ CONFIG.campos.forEach(c=>{ if(c!=='dispositivo') $(c).value=''; }); $('componenteLivre').value=''; sugerirComponentes(); } // mantém o dispositivo para o componente seguinte
+function limparForm2(){ CONFIG.campos.forEach(c=>$(c).value=''); $('componenteLivre').value=''; $('referencia').dataset.auto=''; sugerirComponentes(); } // volta ao início (mantém só o NSC e a data da cirurgia)
 $('btnGuardar').onclick=guardar;
 
 /* ===== Definições ===== */
