@@ -589,6 +589,12 @@ async function guardar(){
   if(!r.nsc){ msg('Preenche o NSC.','err'); return; }
   if(!r.lote && !r.gtin){ msg('Faltam dados do implante.','err'); return; }
   if($('boxLado').style.display!=='none' && !r.lado){ msg('Escolhe o lado (direito, esquerdo ou standard).','err'); return; }
+  const ks=['dispositivo','componente','lado','diametro','tamanho','referencia','lote','serie','gtin'];
+  const rep=lista.filter(x=>ks.every(k=>(x[k]||'')===(r[k]||''))).length;
+  if(rep){
+    const t=r.serie?'com o mesmo número de série ('+r.serie+')':'com o mesmo lote'+(r.lote?' ('+r.lote+')':'');
+    if(!confirm('Atenção: já registaste este implante nesta cirurgia '+t+' ('+rep+'x).\n\nGravar mesmo assim?\n\nOK = gravar (segunda unidade)\nCancelar = não gravar')){ msg('Não gravado: repetido.','warn'); return; }
+  }
   recordar(false);
   const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); desenhar();
   try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('✓ Guardado na folha ('+lista.length+'.º desta cirurgia): '+([r.componente,r.lado,r.diametro,r.tamanho].filter(Boolean).join(' · ')||r.dispositivo)+(r.referencia?' · Ref. '+r.referencia:'')+' · Lote '+(r.lote||'—'),'ok'); }
