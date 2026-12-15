@@ -326,6 +326,16 @@ const CONFIG = {
         "|12.5 x 12.5 x 10.0 mm|":"07.720.045S",
         "|20 x 20 x 10.0 mm|":"07.720.047S" } }
     },
+    "Cabos de cerclagem": {
+      "Zimmer Cable-Ready · Placa GTR integral curta (2 cabos)": { ref:{"||":"00-2232-002-04"} },
+      "Zimmer Cable-Ready · Placa GTR integral longa (4 cabos)": { ref:{"||":"00-2232-002-05"} },
+      "Zimmer Cable-Ready · Placa GTR extended 4 furos (4 cabos)": { ref:{"||":"00-2232-002-06"} },
+      "Zimmer Cable-Ready · Placa GTR extended 5 furos (4 cabos)": { ref:{"||":"00-2232-002-07"} },
+      "Zimmer Cable-Ready · Placa reta diafisária (bone plate)": { tamanho:["6 furos · 187 mm", "8 furos · 246 mm", "10 furos · 305 mm"], ref:{"|6 furos · 187 mm|":"00-2232-003-01","|8 furos · 246 mm|":"00-2232-003-02","|10 furos · 305 mm|":"00-2232-003-03"} },
+      "Zimmer Cable-Ready · Cabo para placa óssea": { diametro:["1.8"], tamanho:["610"], ref:{"||":"2232-03-18"} },
+      "Zimmer Cable-Ready · Cabo de cerclagem com clamp": { diametro:["1.8"], tamanho:["635"], ref:{"||":"2232-04-18"} },
+      "Zimmer Cable-Ready · Cabo para placa GTR": { diametro:["1.8"], tamanho:["635"], ref:{"||":"2232-05-18"} }
+    },
     "Hemiartroplastia da anca": {
       "Enovis H-MAX S · Haste não cimentada · offset standard 134°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4250.20.080","|9|":"4250.20.090","|10|":"4250.20.100","|11|":"4250.20.110","|12|":"4250.20.120","|13|":"4250.20.130","|14|":"4250.20.140","|15|":"4250.20.150","|16|":"4250.20.160","|17|":"4250.20.170","|18|":"4250.20.180"} },
       "Enovis H-MAX S · Haste não cimentada · offset lateralizado 131°": { grupo:"Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4251.20.080","|9|":"4251.20.090","|10|":"4251.20.100","|11|":"4251.20.110","|12|":"4251.20.120","|13|":"4251.20.130","|14|":"4251.20.140","|15|":"4251.20.150","|16|":"4251.20.160","|17|":"4251.20.170","|18|":"4251.20.180"} },
@@ -357,15 +367,6 @@ const CONFIG = {
       "Zimmer Müller · Haste cimentada standard (Protasul CoCr)": { grupo:"Zimmer", tamanho:["7.5","8.75","10.0","11.25","12.5","13.75","15.0","16.25","17.5"], ref:{"|7.5|":"35.00.29-075","|8.75|":"05.95001.066","|10.0|":"35.00.29-100","|11.25|":"35.00.29-112","|12.5|":"35.00.29-125","|13.75|":"35.00.29-137","|15.0|":"35.00.29-150","|16.25|":"35.00.29-162","|17.5|":"35.00.29-175"} },
       "Zimmer Durasul · Cúpula acetabular Müller (cimentada)": { grupo:"Zimmer", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64"], tamanho:["cabeça 28", "cabeça 32", "cabeça 36"] },
       "Zimmer Protasul · Cabeça CoCr 12/14": { grupo:"Zimmer", diametro:["28", "32", "36"], tamanho:["-4 (S)", "0 (M)", "+4 (L)", "+8 (XL)"] },
-      "Zimmer Cable-Ready · Placa GTR integral curta (2 cabos)": { grupo:"Zimmer Cable-Ready", ref:{"||":"00-2232-002-04"} },
-      "Zimmer Cable-Ready · Placa GTR integral longa (4 cabos)": { grupo:"Zimmer Cable-Ready", ref:{"||":"00-2232-002-05"} },
-      "Zimmer Cable-Ready · Placa GTR extended 4 furos (4 cabos)": { grupo:"Zimmer Cable-Ready", ref:{"||":"00-2232-002-06"} },
-      "Zimmer Cable-Ready · Placa GTR extended 5 furos (4 cabos)": { grupo:"Zimmer Cable-Ready", ref:{"||":"00-2232-002-07"} },
-      "Zimmer Cable-Ready · Placa reta diafisária (bone plate)": { grupo:"Zimmer Cable-Ready", tamanho:["6 furos · 187 mm", "8 furos · 246 mm", "10 furos · 305 mm"], ref:{"|6 furos · 187 mm|":"00-2232-003-01","|8 furos · 246 mm|":"00-2232-003-02","|10 furos · 305 mm|":"00-2232-003-03"} },
-      "Zimmer Cable-Ready · Cabo inox para placa óssea (bone plate)": { grupo:"Zimmer Cable-Ready", diametro:["1.8"], ref:{"||":"00-2232-003-18"} },
-      "Zimmer Cable-Ready · Cabo GTR CoCr": { grupo:"Zimmer Cable-Ready", diametro:["1.8"], ref:{"||":"00-2232-004-18"} },
-      "Zimmer Cable-Ready · Cabo GTR longa para placa distal": { grupo:"Zimmer Cable-Ready", diametro:["1.8"], tamanho:["635"], ref:{"||":"00-2232-005-18"} },
-      "Zimmer Cable-Ready · Cabo de cerclagem com crimp": { grupo:"Zimmer Cable-Ready", diametro:["1.8"] },
       "Cimento": { grupo:"Outros" },
       "Restritor de cimento": { grupo:"Outros" }
     },
@@ -402,13 +403,16 @@ const CONFIG = {
   gtins: {
     "07611819461802": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"5.0 x 5.0 x 10.0 mm", referencia:"07.720.042S" },
     "07611819461819": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"12.5 x 12.5 x 10.0 mm", referencia:"07.720.045S" },
-    "07611819461826": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"20 x 20 x 10.0 mm", referencia:"07.720.047S" }
+    "07611819461826": { dispositivo:"Substituto ósseo", componente:"chronOS Vivify Block", tamanho:"20 x 20 x 10.0 mm", referencia:"07.720.047S" },
+    "00889024039490": { dispositivo:"Cabos de cerclagem", componente:"Zimmer Cable-Ready · Cabo para placa óssea", diametro:"1.8", tamanho:"610", referencia:"2232-03-18" },
+    "00889024039513": { dispositivo:"Cabos de cerclagem", componente:"Zimmer Cable-Ready · Cabo de cerclagem com clamp", diametro:"1.8", tamanho:"635", referencia:"2232-04-18" },
+    "00889024039537": { dispositivo:"Cabos de cerclagem", componente:"Zimmer Cable-Ready · Cabo para placa GTR", diametro:"1.8", tamanho:"635", referencia:"2232-05-18" }
   },
   campos: ['dispositivo','componente','lado','diametro','tamanho','referencia','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
   // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
   dispositivos: [
     'Encavilhamento do fémur','Encavilhamento da tíbia','Encavilhamento do úmero','RO com placas e parafusos','Parafusos canulados',
-    'Âncora','Substituto ósseo', 'Vertebroplastia', 'Fio K',
+    'Âncora','Cabos de cerclagem','Substituto ósseo', 'Vertebroplastia', 'Fio K',
     'Prótese total da anca',
     'Prótese total do ombro',
     'Hemiartroplastia da anca',
@@ -491,7 +495,8 @@ function aplicar(raw){
 function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(ler){ const m=CONFIG.gtins[g]||mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+  if(ler){ const bi=CONFIG.gtins[g]; if(bi){ carregar({dispositivo:bi.dispositivo,componente:bi.componente,diametro:bi.diametro||'',tamanho:bi.tamanho||'',referencia:bi.referencia||''}); return; }
+    const m=mem[g]; if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componenteLivre').value.trim()||$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
@@ -730,8 +735,22 @@ function adicionar(campo){
 ['diametro','tamanho','lado'].forEach(id=>$(id).addEventListener('change',()=>atualizarRef()));
 ['componente','diametro','tamanho'].forEach(campo=>$(campo).addEventListener('change',e=>{
   if(e.target.value===ADD){ adicionar(campo); return; }
-  if(campo==='componente'){ $('diametro').value=''; $('tamanho').value=''; montarSelect('diametro'); montarSelect('tamanho'); $('lado').value=''; atualizarLado(); atualizarRef(); }
+  if(campo==='componente'){ $('diametro').value=''; $('tamanho').value=''; montarSelect('diametro'); montarSelect('tamanho'); $('lado').value=''; atualizarLado(); unicos(); atualizarRef(); }
 }));
+// se o componente só tem um diâmetro / um tamanho, escolhe-os logo
+function unicos(){ ['diametro','tamanho'].forEach(c=>{ const o=opcoes(c); if(o.length===1 && !$(c).value) def(c,o[0]); }); }
+// escrever/colar uma referência conhecida preenche procedimento, componente, diâmetro, tamanho e lado
+$('referencia').addEventListener('change',()=>{
+  const el=$('referencia'), norm=s=>String(s).toUpperCase().replace(/\s+/g,''), v=norm(el.value); if(!v) return;
+  let hits=[];
+  Object.entries(CONFIG.procedimentos).forEach(([p,cs])=>Object.entries(cs).forEach(([c,cfg])=>Object.entries(cfg.ref||{}).forEach(([k,r])=>{ if(norm(r)===v){ const [di,ta,la]=k.split('|'); hits.push({p,c,di,ta,la}); } })));
+  const d=$('dispositivo').value; if(d && hits.some(x=>x.p===d)) hits=hits.filter(x=>x.p===d);
+  if(new Set(hits.map(x=>x.p+'|'+x.c)).size!==1) return;
+  const x=hits[0], igual=hits.every(y=>y.di===x.di&&y.ta===x.ta&&y.la===x.la);
+  carregar({dispositivo:x.p,componente:x.c,diametro:igual?x.di:'',tamanho:igual?x.ta:'',lado:igual?x.la:'',referencia:el.value.trim()});
+  unicos(); atualizarRef();
+  msg('Referência reconhecida: '+x.c,'ok');
+});
 $('dispositivo').addEventListener('change',e=>{
   if(e.target.value!==ADD){ limparSub(); sugerirComponentes(); return; }
   const n=(prompt('Nome do novo procedimento / tipo de implante:')||'').trim();
