@@ -118,6 +118,7 @@ li small{display:block;color:var(--muted)}
   <div class="btns">
     <button id="btnLink">Copiar ligação de instalação</button>
     <button id="btnTeste">Testar ligação</button>
+    <button id="btnMem">Limpar memória dos códigos</button>
   </div>
   <div id="defmsg"></div>
 </section>
@@ -602,6 +603,7 @@ async function guardar(){
     const t=r.serie?'com o mesmo número de série ('+r.serie+')':'com o mesmo lote'+(r.lote?' ('+r.lote+')':'');
     if(!confirm('Atenção: já registaste este implante nesta cirurgia '+t+' ('+rep+'x).\n\nGravar mesmo assim?\n\nOK = gravar (segunda unidade)\nCancelar = não gravar')){ msg('Não gravado: repetido.','warn'); return; }
   }
+  if(r.dispositivo && Object.keys(CONFIG.procedimentos[r.dispositivo]||{}).length && !r.componente){ msg('Falta escolher o componente (ou escrevê-lo à mão). Não gravado.','err'); return; }
   recordar(false);
   const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); desenhar();
   try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('✓ Guardado na folha ('+lista.length+'.º desta cirurgia): '+([r.componente,r.lado,r.diametro,r.tamanho].filter(Boolean).join(' · ')||r.dispositivo)+(r.referencia?' · Ref. '+r.referencia:'')+' · Lote '+(r.lote||'—'),'ok'); }
@@ -620,6 +622,7 @@ $('btnLink').onclick=async()=>{
   try{ await navigator.clipboard.writeText(l); $('defmsg').innerHTML='<div class="m-ok">Ligação copiada.</div>'; }
   catch(e){ prompt('Copia a ligação:',l); }
 };
+$('btnMem').onclick=()=>{ if(confirm('Esquecer o que a app memorizou de cada código lido (procedimento, componente, tamanho)?\nOs registos já gravados não são afetados.')){ store.set('mem',{}); $('defmsg').innerHTML='<div class="m-ok">Memória dos códigos limpa.</div>'; } };
 $('btnTeste').onclick=async()=>{
   try{ await enviar({acao:'teste'}); $('defmsg').innerHTML='<div class="m-ok">Ligação OK.</div>'; }
   catch(e){ $('defmsg').innerHTML='<div class="m-err">Falhou: '+e.message+'</div>'; }
