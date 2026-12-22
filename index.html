@@ -211,6 +211,7 @@ const CONFIG = {
       "Synthes MultiLoc · Parafuso MultiLoc (proximal)": { diametro:["4.5"], tamanho:["20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50","52","54","56","58","60"], ref:{"|20|":"04.019.020S","|22|":"04.019.022S","|24|":"04.019.024S","|26|":"04.019.026S","|28|":"04.019.028S","|30|":"04.019.030S","|32|":"04.019.032S","|34|":"04.019.034S","|36|":"04.019.036S","|38|":"04.019.038S","|40|":"04.019.040S","|42|":"04.019.042S","|44|":"04.019.044S","|46|":"04.019.046S","|48|":"04.019.048S","|50|":"04.019.050S","|52|":"04.019.052S","|54|":"04.019.054S","|56|":"04.019.056S","|58|":"04.019.058S","|60|":"04.019.060S"} },
       "Synthes MultiLoc · Parafuso de bloqueio 3.5 (secundário)": { diametro:["3.5"], tamanho:["26","28","30","32","34","36","38","40","42","44","46","48","50","52"], ref:{"|26|":"412.109S","|28|":"412.110S","|30|":"412.111S","|32|":"412.112S","|34|":"412.113S","|36|":"412.115S","|38|":"412.116S","|40|":"412.117S","|42|":"412.118S","|44|":"412.134S","|46|":"412.136S","|48|":"412.120S","|50|":"412.121S","|52|":"412.122S"} },
       "Synthes MultiLoc · Parafuso de bloqueio 4.0": { diametro:["4.0"], tamanho:["18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50","52","54","56","58","60","62","64","66","68","70"], ref:{"|18|":"04.005.408S","|20|":"04.005.410S","|22|":"04.005.412S","|24|":"04.005.414S","|26|":"04.005.416S","|28|":"04.005.418S","|30|":"04.005.420S","|32|":"04.005.422S","|34|":"04.005.424S","|36|":"04.005.426S","|38|":"04.005.428S","|40|":"04.005.430S","|42|":"04.005.432S","|44|":"04.005.434S","|46|":"04.005.436S","|48|":"04.005.438S","|50|":"04.005.440S","|52|":"04.005.442S","|54|":"04.005.444S","|56|":"04.005.446S","|58|":"04.005.448S","|60|":"04.005.450S","|62|":"04.005.452S","|64|":"04.005.454S","|66|":"04.005.456S","|68|":"04.005.458S","|70|":"04.005.460S"} },
+      "Synthes MultiLoc · Vareta guia Ø 2.5 (com stop, p/ broca oca)": { diametro:["2.5"], tamanho:["230"], ref:{"2.5|230|":"03.019.026S"} },
       "Synthes MultiLoc · Tampão": { tamanho:["0","+2","+5","+10","+15"], ref:{"|0|":"04.019.000S","|+2|":"04.019.002S","|+5|":"04.019.005S","|+10|":"04.019.010S","|+15|":"04.019.015S"} }
     },
     "Artrodese do tornozelo (cavilha T2)": {
@@ -329,6 +330,9 @@ const CONFIG = {
         "|12.5 x 12.5 x 10.0 mm|":"07.720.045S",
         "|20 x 20 x 10.0 mm|":"07.720.047S" } }
     },
+    "Lavagem de feridas": {
+      "Zimmer Bactisure · Lavagem de feridas": { tamanho:["1000 ml"], ref:{"|1000 ml|":"00-8887-002-00"} }
+    },
     "Cabos de cerclagem": {
       "Zimmer Cable-Ready · Placa GTR integral curta (2 cabos)": { ref:{"||":"00-2232-002-04"} },
       "Zimmer Cable-Ready · Placa GTR integral longa (4 cabos)": { ref:{"||":"00-2232-002-05"} },
@@ -371,8 +375,9 @@ const CONFIG = {
       "Zimmer Biomet G7 · Parafuso de cúpula 6.5": { grupo:"Zimmer", diametro:["6.5"], tamanho:["15","20","25","30"], ref:{"6.5|15|":"010000996","6.5|20|":"010000997","6.5|25|":"010000998"} },
       "Zimmer Biomet · Parafuso de cúpula 4.5 (auto-roscante)": { grupo:"Zimmer", diametro:["4.5"], tamanho:["15","25","30","35","40","50","60"], ref:{"4.5|15|":"6250-45-15","4.5|25|":"6250-45-25","4.5|30|":"6250-45-30","4.5|35|":"6250-45-35","4.5|40|":"6250-45-40","4.5|50|":"6250-45-50","4.5|60|":"6250-45-60"} },
       "Zimmer Müller · Haste cimentada standard (Protasul CoCr)": { grupo:"Zimmer", tamanho:["7.5","8.75","10.0","11.25","12.5","13.75","15.0","16.25","17.5"], ref:{"|7.5|":"35.00.29-075","|8.75|":"05.95001.066","|10.0|":"35.00.29-100","|11.25|":"35.00.29-112","|12.5|":"35.00.29-125","|13.75|":"35.00.29-137","|15.0|":"35.00.29-150","|16.25|":"35.00.29-162","|17.5|":"35.00.29-175"} },
-      "Zimmer Durasul · Cúpula acetabular Müller (cimentada)": { grupo:"Zimmer", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64"], tamanho:["cabeça 28", "cabeça 32", "cabeça 36"] },
+      "Zimmer Durasul · Cúpula acetabular Müller (cimentada)": { grupo:"Zimmer", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64"], tamanho:["cabeça 28", "cabeça 32", "cabeça 36"], ref:{"42|cabeça 28|":"01.00284.042","46|cabeça 32|":"01.00324.046","48|cabeça 36|":"05.95001.050","50|cabeça 36|":"05.95001.051","52|cabeça 36|":"05.95001.052","56|cabeça 36|":"05.95001.054","60|cabeça 36|":"05.95001.056","62|cabeça 36|":"05.95001.057"} },
       "Zimmer Protasul · Cabeça CoCr 12/14": { grupo:"Zimmer", diametro:["28", "32", "36"], tamanho:["-4 (S)", "0 (M)", "+4 (L)", "+8 (XL)"], ref:{"28|-4 (S)|":"14.28.05-20","28|0 (M)|":"14.28.06-20","28|+4 (L)|":"14.28.07-20","32|-4 (S)|":"14.32.05-20","32|0 (M)|":"14.32.06-20","32|+4 (L)|":"14.32.07-20","32|+8 (XL)|":"01.01012.328","36|-4 (S)|":"01.01012.365","36|0 (M)|":"01.01012.366","36|+4 (L)|":"01.01012.367","36|+8 (XL)|":"01.01012.368"} },
+      "Zimmer Burch-Schneider · Cage de reforço acetabular (nova)": { grupo:"Zimmer", lado:true, diametro:["44","50","56","62"], ref:{"50||Direito":"01.00191.250","44||Direito":"01.00191.244","56||Direito":"01.00191.256","62||Direito":"01.00191.262","44||Esquerdo":"01.00191.144","50||Esquerdo":"01.00191.150","56||Esquerdo":"01.00191.156","62||Esquerdo":"01.00191.162"} },
       "Cimento": { grupo:"Outros" },
       "Restritor de cimento": { grupo:"Outros" }
     },
@@ -620,13 +625,63 @@ const CONFIG = {
     "08033390018869": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"30", referencia:"8420.15.030" },
     "08033390018876": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"35", referencia:"8420.15.040" },
     "08033390018883": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"40", referencia:"8420.15.050" },
+    "00889024592476": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"7.5", referencia:"35.00.29-075" },
+    "00889024592513": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"8.75", referencia:"05.95001.066" },
+    "00889024592551": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"10.0", referencia:"35.00.29-100" },
+    "00889024592599": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"11.25", referencia:"35.00.29-112" },
+    "00889024592636": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"12.5", referencia:"35.00.29-125" },
+    "00889024592674": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"13.75", referencia:"35.00.29-137" },
+    "00889024592759": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"16.25", referencia:"35.00.29-162" },
+    "00889024592780": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul CoCr)", tamanho:"17.5", referencia:"35.00.29-175" },
+    "00889024414211": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"42", tamanho:"cabeça 28", referencia:"01.00284.042" },
+    "00889024414327": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"46", tamanho:"cabeça 32", referencia:"01.00324.046" },
+    "00889024416420": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"48", tamanho:"cabeça 36", referencia:"05.95001.050" },
+    "00889024416437": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"50", tamanho:"cabeça 36", referencia:"05.95001.051" },
+    "00889024416444": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"52", tamanho:"cabeça 36", referencia:"05.95001.052" },
+    "00889024416468": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"56", tamanho:"cabeça 36", referencia:"05.95001.054" },
+    "00889024416482": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"60", tamanho:"cabeça 36", referencia:"05.95001.056" },
+    "00889024416499": { dispositivo:"Prótese total da anca", componente:"Zimmer Durasul · Cúpula acetabular Müller (cimentada)", diametro:"62", tamanho:"cabeça 36", referencia:"05.95001.057" },
+    "00889024414006": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"44", lado:"Direito", referencia:"01.00191.244" },
+    "00889024414020": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"56", lado:"Direito", referencia:"01.00191.256" },
+    "00889024414037": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"62", lado:"Direito", referencia:"01.00191.262" },
+    "00889024413962": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"44", lado:"Esquerdo", referencia:"01.00191.144" },
+    "00889024413979": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"50", lado:"Esquerdo", referencia:"01.00191.150" },
+    "00889024413986": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"56", lado:"Esquerdo", referencia:"01.00191.156" },
+    "00889024413993": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"62", lado:"Esquerdo", referencia:"01.00191.162" },
+    "00889024414013": { dispositivo:"Prótese total da anca", componente:"Zimmer Burch-Schneider · Cage de reforço acetabular (nova)", diametro:"50", lado:"Direito", referencia:"01.00191.250" },
+    "07350055430349": { dispositivo:"Substituto ósseo", componente:"Cerament G (com gentamicina)", tamanho:"10 ml", referencia:"A0535-01" },
+    "07350055430356": { dispositivo:"Substituto ósseo", componente:"Cerament G (com gentamicina)", tamanho:"5 ml", referencia:"A0535-02" },
+    "00864076000292": { dispositivo:"Lavagem de feridas", componente:"Zimmer Bactisure · Lavagem de feridas", tamanho:"1000 ml", referencia:"00-8887-002-00" },
+    "07611819433786": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Vareta guia Ø 2.5 (com stop, p/ broca oca)", diametro:"2.5", tamanho:"230", referencia:"03.019.026S" },
+    "07611819431034": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha curta", diametro:"8.0", tamanho:"160", lado:"Esquerdo", referencia:"04.016.035S" },
+    "07611819431027": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha curta", diametro:"8.0", tamanho:"160", lado:"Direito", referencia:"04.016.034S" },
+    "07611819501102": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"225", lado:"Direito", referencia:"04.016.225S" },
+    "07611819500792": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"210", lado:"Direito", referencia:"04.016.210S" },
+    "07611819500785": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"195", lado:"Direito", referencia:"04.016.195S" },
+    "07611819500778": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"180", lado:"Direito", referencia:"04.016.180S" },
+    "07611819501119": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"255", lado:"Direito", referencia:"04.016.255S" },
+    "07611819501140": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"300", lado:"Direito", referencia:"04.016.300S" },
+    "07611819431102": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"240", lado:"Direito", referencia:"04.016.240S" },
+    "07611819501126": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"270", lado:"Direito", referencia:"04.016.270S" },
+    "07611819501133": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"285", lado:"Direito", referencia:"04.016.285S" },
+    "07611819501164": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"180", lado:"Esquerdo", referencia:"04.017.180S" },
+    "07611819501171": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"195", lado:"Esquerdo", referencia:"04.017.195S" },
+    "07611819501188": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"210", lado:"Esquerdo", referencia:"04.017.210S" },
+    "07611819501195": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"225", lado:"Esquerdo", referencia:"04.017.225S" },
+    "07611819431201": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"240", lado:"Esquerdo", referencia:"04.017.240S" },
+    "07611819501201": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"255", lado:"Esquerdo", referencia:"04.017.255S" },
+    "07611819501218": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"270", lado:"Esquerdo", referencia:"04.017.270S" },
+    "07611819501225": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"285", lado:"Esquerdo", referencia:"04.017.285S" },
+    "07611819501232": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha longa", diametro:"7.0", tamanho:"300", lado:"Esquerdo", referencia:"04.017.300S" },
+    "07611819431041": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha curta", diametro:"9.5", tamanho:"160", lado:"Direito", referencia:"04.016.038S" },
+    "07611819431058": { dispositivo:"Encavilhamento do úmero", componente:"Synthes MultiLoc · Cavilha curta", diametro:"9.5", tamanho:"160", lado:"Esquerdo", referencia:"04.016.039S" },
     "07611819265066": { dispositivo:"Fio K", componente:"Synthes · Fio K longo (280 mm)", diametro:"2.0", tamanho:"280", referencia:"292.210S" }
   },
   campos: ['dispositivo','componente','lado','diametro','tamanho','referencia','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
   // LISTA DE DISPOSITIVOS — acrescenta aqui (uma linha por item) ou usa «+ Adicionar novo…» na app
   dispositivos: [
     'Encavilhamento do fémur','Encavilhamento da tíbia','Encavilhamento do úmero','RO com placas e parafusos','Parafusos canulados',
-    'Âncora','Cabos de cerclagem','Substituto ósseo', 'Vertebroplastia', 'Fio K',
+    'Âncora','Cabos de cerclagem','Substituto ósseo', 'Lavagem de feridas', 'Vertebroplastia', 'Fio K',
     'Prótese total da anca',
     'Prótese total do ombro',
     'Hemiartroplastia da anca',
@@ -709,7 +764,7 @@ function aplicar(raw){
 function recordar(ler){
   const g=$('gtin').value; if(!g) return;
   const mem=store.get('mem',{});
-  if(ler){ const bi=CONFIG.gtins[g]; if(bi){ const cu=$('dispositivo').value, dsp=(cu&&CONFIG.procedimentos[cu]&&CONFIG.procedimentos[cu][bi.componente])?cu:bi.dispositivo; carregar({dispositivo:dsp,componente:bi.componente,diametro:bi.diametro||'',tamanho:bi.tamanho||'',referencia:bi.referencia||''}); return; }
+  if(ler){ const bi=CONFIG.gtins[g]; if(bi){ const cu=$('dispositivo').value, dsp=(cu&&CONFIG.procedimentos[cu]&&CONFIG.procedimentos[cu][bi.componente])?cu:bi.dispositivo; carregar({dispositivo:dsp,componente:bi.componente,diametro:bi.diametro||'',tamanho:bi.tamanho||'',lado:bi.lado||'',referencia:bi.referencia||''}); return; }
     const m=mem[g], cur=$('dispositivo').value;
     if(m && cur && m.dispositivo && m.dispositivo!==cur){ msg('Este código já foi registado como «'+m.dispositivo+'». Mantive «'+cur+'», que escolheste.','warn'); return; }
     if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
