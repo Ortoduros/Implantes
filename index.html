@@ -32,10 +32,23 @@ li:last-child{border:0}
 li small{display:block;color:var(--muted)}
 .empty{color:var(--muted);font-size:.9rem}
 .chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
+#abrir{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#abrir>div{background:var(--card);border-radius:var(--r);padding:18px;max-width:420px;width:100%}
+#abrir p{margin:0 0 8px}#abrir button{flex:1 1 100%;padding:14px}
+#abrirAviso{color:var(--warn)}
 </style>
 </head>
 <body>
 <header><h1>Implantes</h1><p>Leitura de códigos UDI para o Google Sheets</p></header>
+<div id="abrir" role="dialog" aria-modal="true" aria-labelledby="abrirTit"><div>
+  <h2 id="abrirTit">Há uma cirurgia por terminar</h2>
+  <p id="abrirInfo"></p>
+  <p id="abrirAviso"></p>
+  <div class="btns">
+    <button class="primary" id="btnContinuar">Continuar a cirurgia anterior</button>
+    <button id="btnAbrirNova">Começar uma nova</button>
+  </div>
+</div></div>
 <main>
 
 <section id="s-cirurgia">
@@ -1371,10 +1384,11 @@ const CONFIG = {
       "Enovis H-MAX C · Haste cimentada · offset standard 134°": { grupo:"Enovis · Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4260.07.080","|9|":"4260.07.090","|10|":"4260.07.100","|11|":"4260.07.110","|12|":"4260.07.120","|13|":"4260.07.130","|14|":"4260.07.140","|15|":"4260.07.150","|16|":"4260.07.160","|17|":"4260.07.170","|18|":"4260.07.180"} },
       "Enovis H-MAX C · Haste cimentada · offset lateralizado 131°": { grupo:"Enovis · Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4261.07.080","|9|":"4261.07.090","|10|":"4261.07.100","|11|":"4261.07.110","|12|":"4261.07.120","|13|":"4261.07.130","|14|":"4261.07.140","|15|":"4261.07.150","|16|":"4261.07.160","|17|":"4261.07.170","|18|":"4261.07.180"} },
       "Enovis Cabeça bipolar · aço": { grupo:"Enovis · Cabeças", diametro:["42", "44", "46", "48", "50", "52", "54", "56", "58"], tamanho:["28"], ref:{"44|28|": "5527.05.440"} },
-      "Enovis Cabeça femoral CoCrMo 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36"], tamanho:["S", "M", "L", "XL"], ref:{"28|M|": "5010.09.282", "32|S|": "5010.09.321", "32|L|": "5010.09.323", "32|XL|": "5010.09.324", "36|M|": "5010.09.362", "36|L|": "5010.09.363"} },
+      "Enovis Cabeça femoral CoCrMo 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36"], tamanho:["S", "M", "L", "XL", "XXL", "XXXL"], ref:{"28|S|": "5010.09.281", "28|M|": "5010.09.282", "28|L|": "5010.09.283", "28|XL|": "5010.09.284", "32|S|": "5010.09.321", "32|M|": "5010.09.322", "32|L|": "5010.09.323", "32|XL|": "5010.09.324", "36|S|": "5010.09.361", "36|M|": "5010.09.362", "36|L|": "5010.09.363", "36|XL|": "5010.09.364", "28|XXL|": "5010.09.285", "28|XXXL|": "5010.09.286", "32|XXL|": "5010.09.325", "32|XXXL|": "5010.09.326", "36|XXL|": "5010.09.365", "36|XXXL|": "5010.09.366"} },
+      "Enovis Cabeça femoral BIOLOX delta 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36", "40"], tamanho:["S", "M", "L", "XL"], ref:{"28|S|": "5010.42.281", "28|M|": "5010.42.282", "28|L|": "5010.42.283", "32|S|": "5010.42.321", "32|M|": "5010.42.322", "32|L|": "5010.42.323", "36|S|": "5010.42.361", "36|M|": "5010.42.362", "36|L|": "5010.42.363", "36|XL|": "5010.42.364", "40|S|": "5010.42.401", "40|M|": "5010.42.402", "40|L|": "5010.42.403", "40|XL|": "5010.42.404"} },
       "Enovis Cabeça femoral": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36", "40"], tamanho:["S","M","L","XL","XXL","XXXL"] },
       "Enovis Cabeça cefálica unipolar · cone 12/14": { grupo:"Enovis · Cabeças", diametro:["41","42","43","44.5","46","47.5","49","52.5","54","55.5","57"], ref:{"41||":"5061.05.410","42||":"5061.05.420","43||":"5061.05.430","44.5||":"5061.05.445","46||":"5061.05.460","47.5||":"5061.05.475","49||":"5061.05.490","52.5||":"5061.05.525","54||":"5061.05.540","55.5||":"5061.05.555","57||":"5061.05.570"} },
-      "Enovis Cabeça bipolar · CoCrMo": { grupo:"Enovis · Cabeças", tamanho:["22.2", "28"] },
+      "Enovis Cabeça bipolar · CoCrMo": { grupo:"Enovis · Cabeças", diametro:["45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57"], tamanho:["22.2", "28"], ref:{"45|28|": "5527.09.450", "46|28|": "5527.09.460", "47|28|": "5527.09.470", "48|28|": "5527.09.480", "49|28|": "5527.09.490", "50|28|": "5527.09.500", "51|28|": "5527.09.510", "52|28|": "5527.09.520", "53|28|": "5527.09.530", "54|28|": "5527.09.540", "55|28|": "5527.09.550", "56|28|": "5527.09.560", "57|28|": "5527.09.570"} },
       "JRI Furlong · Haste cimentada hemiartroplastia (127°)": { grupo:"JRI · Hastes", tamanho:["XXS · 125 mm", "XS · 134 mm", "S · 140 mm", "M · 145 mm", "L · 150 mm"] },
       "JRI · Cabeça fisiológica": { grupo:"JRI · Cabeças", diametro:["39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "56", "58"] },
       "Cimento": { grupo:"Outros" },
@@ -1385,15 +1399,22 @@ const CONFIG = {
       "Enovis H-MAX S · Haste não cimentada · offset lateralizado 131°": { grupo:"Enovis · Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|": "4251.20.080", "|9|": "4251.20.090", "|10|": "4251.20.100", "|11|": "4251.20.110", "|12|": "4251.20.120", "|13|": "4251.20.130", "|14|": "4251.20.140", "|15|": "4251.20.150", "|16|": "4251.20.160", "|17|": "4251.20.170", "|18|": "4251.20.180"} },
       "Enovis H-MAX C · Haste cimentada · offset standard 134°": { grupo:"Enovis · Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4260.07.080","|9|":"4260.07.090","|10|":"4260.07.100","|11|":"4260.07.110","|12|":"4260.07.120","|13|":"4260.07.130","|14|":"4260.07.140","|15|":"4260.07.150","|16|":"4260.07.160","|17|":"4260.07.170","|18|":"4260.07.180"} },
       "Enovis H-MAX C · Haste cimentada · offset lateralizado 131°": { grupo:"Enovis · Hastes", tamanho:["8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"], ref:{"|8|":"4261.07.080","|9|":"4261.07.090","|10|":"4261.07.100","|11|":"4261.07.110","|12|":"4261.07.120","|13|":"4261.07.130","|14|":"4261.07.140","|15|":"4261.07.150","|16|":"4261.07.160","|17|":"4261.07.170","|18|":"4261.07.180"} },
-      "Enovis Cabeça femoral CoCrMo 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36"], tamanho:["S", "M", "L", "XL"], ref:{"28|M|": "5010.09.282", "32|S|": "5010.09.321", "32|L|": "5010.09.323", "32|XL|": "5010.09.324", "36|M|": "5010.09.362", "36|L|": "5010.09.363"} },
+      "Enovis Cabeça femoral CoCrMo 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36"], tamanho:["S", "M", "L", "XL", "XXL", "XXXL"], ref:{"28|S|": "5010.09.281", "28|M|": "5010.09.282", "28|L|": "5010.09.283", "28|XL|": "5010.09.284", "32|S|": "5010.09.321", "32|M|": "5010.09.322", "32|L|": "5010.09.323", "32|XL|": "5010.09.324", "36|S|": "5010.09.361", "36|M|": "5010.09.362", "36|L|": "5010.09.363", "36|XL|": "5010.09.364", "28|XXL|": "5010.09.285", "28|XXXL|": "5010.09.286", "32|XXL|": "5010.09.325", "32|XXXL|": "5010.09.326", "36|XXL|": "5010.09.365", "36|XXXL|": "5010.09.366"} },
+      "Enovis Cabeça femoral BIOLOX delta 12/14": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36", "40"], tamanho:["S", "M", "L", "XL"], ref:{"28|S|": "5010.42.281", "28|M|": "5010.42.282", "28|L|": "5010.42.283", "32|S|": "5010.42.321", "32|M|": "5010.42.322", "32|L|": "5010.42.323", "36|S|": "5010.42.361", "36|M|": "5010.42.362", "36|L|": "5010.42.363", "36|XL|": "5010.42.364", "40|S|": "5010.42.401", "40|M|": "5010.42.402", "40|L|": "5010.42.403", "40|XL|": "5010.42.404"} },
       "Enovis Cabeça femoral": { grupo:"Enovis · Cabeças", diametro:["28", "32", "36", "40"] , tamanho:["S","M","L","XL","XXL","XXXL"] },
-      "Enovis Delta TT · Cúpula acetabular (cup)": { grupo:"Enovis · Cúpula Delta TT", diametro:["44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64", "66", "68", "70", "72", "74", "76"], ref:{"46||": "5552.15.460", "48||": "5552.15.480", "50||": "5552.15.500"} },
-      "Enovis Delta · Liner neutro": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"], tamanho:["S", "M", "L"] },
-      "Enovis Delta · Liner high wall": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"] },
-      "Enovis Delta · Liner protruded": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"] },
-      "Enovis Delta · Liner dual mobility": { grupo:"Enovis · Cúpula Delta TT", diametro:["40", "42"] },
-      "Enovis Delta · Liner cerâmica BIOLOX delta": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36", "40"] },
-      "Enovis Delta TT · Parafuso de cúpula": { grupo:"Enovis · Cúpula Delta TT" },
+      "Enovis Delta TT · Cúpula acetabular (cup)": { grupo:"Enovis · Cúpula Delta TT", diametro:["44", "46", "48", "50", "52", "54", "56", "58", "60", "62", "64", "66", "68", "70", "72", "74", "76"], ref:{"44||": "5552.15.440", "46||": "5552.15.460", "48||": "5552.15.480", "50||": "5552.15.500", "52||": "5552.15.520", "54||": "5552.15.540", "56||": "5552.15.560", "58||": "5552.15.580", "60||": "5552.15.600", "62||": "5552.15.620", "64||": "5552.15.640", "66||": "5552.15.660", "68||": "5552.15.680", "70||": "5552.15.700", "72||": "5552.15.720", "74||": "5552.15.740", "76||": "5552.15.760"} },
+      "Enovis Delta · Liner neutro LimaVit": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36", "40"], tamanho:["S", "M", "L"], ref:{"28|S|": "5885.54.055", "28|M|": "5885.54.058", "28|L|": "5885.54.060", "32|S|": "5885.54.155", "32|M|": "5885.54.158", "32|L|": "5885.54.160", "36|M|": "5885.54.258", "36|L|": "5885.54.260", "40|L|": "5885.54.262"} },
+      "Enovis Delta · Liner neutro X-LIMA": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"], tamanho:["S", "M", "L"], ref:{"28|S|": "5885.51.055", "28|M|": "5885.51.058", "28|L|": "5885.51.060", "32|M|": "5885.51.158", "32|L|": "5885.51.160", "36|L|": "5885.51.260"} },
+      "Enovis Delta · Liner neutro UHMWPE": { grupo:"Enovis · Cúpula Delta TT", diametro:["28"], tamanho:["S", "M", "L"], ref:{"28|S|": "5885.50.055", "28|M|": "5885.50.058", "28|L|": "5885.50.060"} },
+      "Enovis Delta · Liner protruded LimaVit": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"], tamanho:["S", "M", "L"], ref:{"28|S|": "5886.54.055", "28|M|": "5886.54.058", "28|L|": "5886.54.060", "32|M|": "5886.54.158", "32|L|": "5886.54.160", "36|L|": "5886.54.260"} },
+      "Enovis Delta · Liner protruded X-LIMA": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36"], tamanho:["S", "M", "L"], ref:{"28|S|": "5886.51.055", "28|M|": "5886.51.058", "28|L|": "5886.51.060", "32|M|": "5886.51.158", "32|L|": "5886.51.160", "36|L|": "5886.51.260"} },
+      "Enovis Delta · Liner protruded UHMWPE": { grupo:"Enovis · Cúpula Delta TT", diametro:["28"], tamanho:["S", "M", "L"], ref:{"28|S|": "5886.50.055", "28|M|": "5886.50.058", "28|L|": "5886.50.060"} },
+      "Enovis Delta · Liner dual mobility CoCrMo": { grupo:"Enovis · Cúpula Delta TT", diametro:["40", "42"], tamanho:["M", "L"], ref:{"40|M|": "5885.09.040", "42|L|": "5885.09.042"} },
+      "Enovis Delta · Dual mobility · Mobile liner UHMWPE (cabeça 28)": { grupo:"Enovis · Cúpula Delta TT", diametro:["40", "42"], ref:{"40||": "5566.50.401", "42||": "5566.50.420"} },
+      "Enovis Delta · Dual mobility · Mobile liner LimaVit (cabeça 28)": { grupo:"Enovis · Cúpula Delta TT", diametro:["40", "42"], ref:{"40||": "5566.54.401", "42||": "5566.54.420"} },
+      "Enovis Delta · Liner cerâmica BIOLOX delta": { grupo:"Enovis · Cúpula Delta TT", diametro:["28", "32", "36", "40"], tamanho:["XS", "S", "M", "L"], ref:{"28|XS|": "5885.42.052", "32|S|": "5885.42.155", "36|M|": "5885.42.258", "36|L|": "5885.42.260", "40|L|": "5885.42.262"} },
+      "Enovis Delta · Espaçador neutro": { grupo:"Enovis · Cúpula Delta TT", tamanho:["S+5", "M+5", "L+5"], ref:{"|S+5|": "5885.15.320", "|M+5|": "5885.15.420", "|L+5|": "5885.15.520"} },
+      "Enovis Delta TT · Parafuso de cúpula": { grupo:"Enovis · Cúpula Delta TT", diametro:["6.5"], tamanho:["15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "85", "90"], ref:{"6.5|15|": "8420.15.005", "6.5|20|": "8420.15.010", "6.5|25|": "8420.15.020", "6.5|30|": "8420.15.030", "6.5|35|": "8420.15.040", "6.5|40|": "8420.15.050", "6.5|45|": "8420.15.060", "6.5|50|": "8420.15.070", "6.5|55|": "8420.15.080", "6.5|60|": "8420.15.090", "6.5|65|": "8420.15.100", "6.5|70|": "8420.15.110", "6.5|75|": "8420.15.120", "6.5|80|": "8420.15.130", "6.5|85|": "8420.15.140", "6.5|90|": "8420.15.150"} },
       "Zimmer Müller · Haste cimentada standard (Protasul-S30)": { grupo:"Zimmer · Hastes", tamanho:["7.5","8.75","10.0","11.25","12.5","13.75","15.0","16.25","17.5"], ref:{"|7.5|":"35.00.29-075","|8.75|":"05.95001.066","|10.0|":"35.00.29-100","|11.25|":"35.00.29-112","|12.5|":"35.00.29-125","|13.75|":"35.00.29-137","|15.0|":"35.00.29-150","|16.25|":"35.00.29-162","|17.5|":"35.00.29-175"} },
       "Zimmer Avenir Complete · Haste não cimentada, sem colar, offset standard": { grupo:"Zimmer · Hastes", tamanho:["0", "1", "2", "3", "4", "5", "6", "6.5", "7", "7.5", "8", "8.5", "9"], ref:{"|0|": "574101000", "|1|": "574101010", "|2|": "574101020", "|3|": "574101030", "|4|": "574101040", "|5|": "574101050", "|6|": "574101060", "|6.5|": "574101065", "|7|": "574101070", "|7.5|": "574101075", "|8|": "574101080", "|8.5|": "574101085", "|9|": "574101090"} },
       "Zimmer Avenir Complete · Haste não cimentada, sem colar, offset alto": { grupo:"Zimmer · Hastes", tamanho:["0", "1", "2", "3", "4", "5", "6", "6.5", "7", "7.5", "8", "8.5", "9"], ref:{"|0|": "574102000", "|1|": "574102010", "|2|": "574102020", "|3|": "574102030", "|4|": "574102040", "|5|": "574102050", "|6|": "574102060", "|6.5|": "574102065", "|7|": "574102070", "|7.5|": "574102075", "|8|": "574102080", "|8.5|": "574102085", "|9|": "574102090"} },
@@ -1660,11 +1681,11 @@ const CONFIG = {
     "08033390002240": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Reverse HP Liner Ø44", tamanho:"Medium", referencia:"1362.09.015" },
     "08033390002257": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Reverse HP Liner Ø44", tamanho:"Long", referencia:"1362.09.020" },
     "08033390001557": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Cabeça umeral", diametro:"42", tamanho:"CTA CoCrMo", referencia:"1323.09.420" },
-    "08033390018845": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"20", referencia:"8420.15.010" },
-    "08033390018852": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"25", referencia:"8420.15.020" },
-    "08033390018869": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"30", referencia:"8420.15.030" },
-    "08033390018876": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"35", referencia:"8420.15.040" },
-    "08033390018883": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", diametro:"6.5", tamanho:"40", referencia:"8420.15.050" },
+    "08033390018845": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", alt:{"Prótese total da anca": "Enovis Delta TT · Parafuso de cúpula"}, diametro:"6.5", tamanho:"20", referencia:"8420.15.010" },
+    "08033390018852": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", alt:{"Prótese total da anca": "Enovis Delta TT · Parafuso de cúpula"}, diametro:"6.5", tamanho:"25", referencia:"8420.15.020" },
+    "08033390018869": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", alt:{"Prótese total da anca": "Enovis Delta TT · Parafuso de cúpula"}, diametro:"6.5", tamanho:"30", referencia:"8420.15.030" },
+    "08033390018876": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", alt:{"Prótese total da anca": "Enovis Delta TT · Parafuso de cúpula"}, diametro:"6.5", tamanho:"35", referencia:"8420.15.040" },
+    "08033390018883": { dispositivo:"Prótese total do ombro", componente:"Enovis SMR · Parafuso de glenoide", alt:{"Prótese total da anca": "Enovis Delta TT · Parafuso de cúpula"}, diametro:"6.5", tamanho:"40", referencia:"8420.15.050" },
     "00889024592476": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul-S30)", tamanho:"7.5", referencia:"35.00.29-075" },
     "00889024592513": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul-S30)", tamanho:"8.75", referencia:"05.95001.066" },
     "00889024592551": { dispositivo:"Prótese total da anca", componente:"Zimmer Müller · Haste cimentada standard (Protasul-S30)", tamanho:"10.0", referencia:"35.00.29-100" },
@@ -8371,13 +8392,13 @@ const CONFIG = {
     "00888867340152": { dispositivo:"Âncora", componente:"Arthrex TightRope Knotless AC · Reparação aberta", referencia:"AR-2372BLO" },
     "00888867120938": { dispositivo:"Âncora", componente:"Arthrex FiberTape 2 mm azul, 137.2 cm · Sutura", referencia:"AR-7237-1" },
     "08033390040617": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"50", referencia:"5552.15.500" },
-    "08033390104937": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro", diametro:"36", tamanho:"M", referencia:"5885.54.258" },
+    "08033390104937": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro LimaVit", diametro:"36", tamanho:"M", referencia:"5885.54.258" },
     "08033390296762": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"M", referencia:"5010.09.362" },
     "08033390297561": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · aço", diametro:"44", tamanho:"28", referencia:"5527.05.440" },
     "08033390296519": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"M", referencia:"5010.09.282" },
     "08033390040594": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"46", referencia:"5552.15.460" },
     "08033390040600": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"48", referencia:"5552.15.480" },
-    "08033390104920": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro", diametro:"32", tamanho:"S", referencia:"5885.54.155" },
+    "08033390104920": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro LimaVit", diametro:"32", tamanho:"S", referencia:"5885.54.155" },
     "08033390006842": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"S", referencia:"5010.09.321" },
     "08033390006866": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"L", referencia:"5010.09.323" },
     "08033390006873": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"XL", referencia:"5010.09.324" },
@@ -8832,6 +8853,155 @@ const CONFIG = {
     "00889024509221": { dispositivo:"Prótese total da anca", componente:"Zimmer Avenir Complete · Haste não cimentada, com colar, offset alto", tamanho:"8", referencia:"574202080" },
     "00889024509238": { dispositivo:"Prótese total da anca", componente:"Zimmer Avenir Complete · Haste não cimentada, com colar, offset alto", tamanho:"8.5", referencia:"574202085" },
     "00889024509245": { dispositivo:"Prótese total da anca", componente:"Zimmer Avenir Complete · Haste não cimentada, com colar, offset alto", tamanho:"9", referencia:"574202090" },
+    "08033390006781": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"S", referencia:"5010.09.281" },
+    "08033390296502": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"S", referencia:"5010.09.281" },
+    "08033390006798": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"M", referencia:"5010.09.282" },
+    "08033390006804": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"L", referencia:"5010.09.283" },
+    "08033390296526": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"L", referencia:"5010.09.283" },
+    "08033390006811": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"XL", referencia:"5010.09.284" },
+    "08033390296533": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"28", tamanho:"XL", referencia:"5010.09.284" },
+    "08033390296656": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"S", referencia:"5010.09.321" },
+    "08033390006859": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"M", referencia:"5010.09.322" },
+    "08033390296663": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"M", referencia:"5010.09.322" },
+    "08033390296717": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"L", referencia:"5010.09.323" },
+    "08033390296724": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"32", tamanho:"XL", referencia:"5010.09.324" },
+    "08033390006903": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"S", referencia:"5010.09.361" },
+    "08033390296755": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"S", referencia:"5010.09.361" },
+    "08033390006910": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"M", referencia:"5010.09.362" },
+    "08033390006927": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"L", referencia:"5010.09.363" },
+    "08033390006934": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"XL", referencia:"5010.09.364" },
+    "08033390296823": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral CoCrMo 12/14", diametro:"36", tamanho:"XL", referencia:"5010.09.364" },
+    "08033390007177": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"S", referencia:"5010.42.281" },
+    "08033390183970": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"S", referencia:"5010.42.281" },
+    "08033390258074": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"S", referencia:"5010.42.281" },
+    "08033390297134": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"S", referencia:"5010.42.281" },
+    "08033390007184": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"M", referencia:"5010.42.282" },
+    "08033390183994": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"M", referencia:"5010.42.282" },
+    "08033390297141": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"M", referencia:"5010.42.282" },
+    "08033390298087": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"M", referencia:"5010.42.282" },
+    "08033390007191": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"L", referencia:"5010.42.283" },
+    "08033390184007": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"L", referencia:"5010.42.283" },
+    "08033390297158": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"L", referencia:"5010.42.283" },
+    "08033390298094": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"28", tamanho:"L", referencia:"5010.42.283" },
+    "08033390007207": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"S", referencia:"5010.42.321" },
+    "08033390184021": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"S", referencia:"5010.42.321" },
+    "08033390297165": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"S", referencia:"5010.42.321" },
+    "08033390298100": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"S", referencia:"5010.42.321" },
+    "08033390007214": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"M", referencia:"5010.42.322" },
+    "08033390184045": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"M", referencia:"5010.42.322" },
+    "08033390297172": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"M", referencia:"5010.42.322" },
+    "08033390298117": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"M", referencia:"5010.42.322" },
+    "08033390007221": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"L", referencia:"5010.42.323" },
+    "08033390179904": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"L", referencia:"5010.42.323" },
+    "08033390297189": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"L", referencia:"5010.42.323" },
+    "08033390298124": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"32", tamanho:"L", referencia:"5010.42.323" },
+    "08033390007238": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"S", referencia:"5010.42.361" },
+    "08033390184076": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"S", referencia:"5010.42.361" },
+    "08033390297196": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"S", referencia:"5010.42.361" },
+    "08033390298162": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"S", referencia:"5010.42.361" },
+    "08033390007245": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"M", referencia:"5010.42.362" },
+    "08033390184090": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"M", referencia:"5010.42.362" },
+    "08033390297202": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"M", referencia:"5010.42.362" },
+    "08033390298179": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"M", referencia:"5010.42.362" },
+    "08033390007252": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"L", referencia:"5010.42.363" },
+    "08033390184106": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"L", referencia:"5010.42.363" },
+    "08033390297219": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"L", referencia:"5010.42.363" },
+    "08033390298186": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"L", referencia:"5010.42.363" },
+    "08033390007269": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"XL", referencia:"5010.42.364" },
+    "08033390184113": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"XL", referencia:"5010.42.364" },
+    "08033390297226": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"XL", referencia:"5010.42.364" },
+    "08033390298193": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"36", tamanho:"XL", referencia:"5010.42.364" },
+    "08033390046350": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"S", referencia:"5010.42.401" },
+    "08033390184120": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"S", referencia:"5010.42.401" },
+    "08033390297233": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"S", referencia:"5010.42.401" },
+    "08033390298209": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"S", referencia:"5010.42.401" },
+    "08033390046367": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"M", referencia:"5010.42.402" },
+    "08033390184137": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"M", referencia:"5010.42.402" },
+    "08033390297240": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"M", referencia:"5010.42.402" },
+    "08033390298216": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"M", referencia:"5010.42.402" },
+    "08033390046374": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"L", referencia:"5010.42.403" },
+    "08033390184144": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"L", referencia:"5010.42.403" },
+    "08033390297257": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"L", referencia:"5010.42.403" },
+    "08033390298223": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"L", referencia:"5010.42.403" },
+    "08033390046381": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"XL", referencia:"5010.42.404" },
+    "08033390184151": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"XL", referencia:"5010.42.404" },
+    "08033390297264": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"XL", referencia:"5010.42.404" },
+    "08033390298230": { dispositivo:"Prótese total da anca", componente:"Enovis Cabeça femoral BIOLOX delta 12/14", diametro:"40", tamanho:"XL", referencia:"5010.42.404" },
+    "08033390009737": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"45", tamanho:"28", referencia:"5527.09.450" },
+    "08033390297851": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"45", tamanho:"28", referencia:"5527.09.450" },
+    "08033390009744": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"46", tamanho:"28", referencia:"5527.09.460" },
+    "08033390297868": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"46", tamanho:"28", referencia:"5527.09.460" },
+    "08033390009751": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"47", tamanho:"28", referencia:"5527.09.470" },
+    "08033390297875": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"47", tamanho:"28", referencia:"5527.09.470" },
+    "08033390009768": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"48", tamanho:"28", referencia:"5527.09.480" },
+    "08033390297882": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"48", tamanho:"28", referencia:"5527.09.480" },
+    "08033390009775": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"49", tamanho:"28", referencia:"5527.09.490" },
+    "08033390297899": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"49", tamanho:"28", referencia:"5527.09.490" },
+    "08033390009782": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"50", tamanho:"28", referencia:"5527.09.500" },
+    "08033390297912": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"50", tamanho:"28", referencia:"5527.09.500" },
+    "08033390009799": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"51", tamanho:"28", referencia:"5527.09.510" },
+    "08033390297929": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"51", tamanho:"28", referencia:"5527.09.510" },
+    "08033390009805": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"52", tamanho:"28", referencia:"5527.09.520" },
+    "08033390297936": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"52", tamanho:"28", referencia:"5527.09.520" },
+    "08033390009812": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"53", tamanho:"28", referencia:"5527.09.530" },
+    "08033390297943": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"53", tamanho:"28", referencia:"5527.09.530" },
+    "08033390009829": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"54", tamanho:"28", referencia:"5527.09.540" },
+    "08033390297967": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"54", tamanho:"28", referencia:"5527.09.540" },
+    "08033390009836": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"55", tamanho:"28", referencia:"5527.09.550" },
+    "08033390297974": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"55", tamanho:"28", referencia:"5527.09.550" },
+    "08033390009843": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"56", tamanho:"28", referencia:"5527.09.560" },
+    "08033390297998": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"56", tamanho:"28", referencia:"5527.09.560" },
+    "08033390009850": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"57", tamanho:"28", referencia:"5527.09.570" },
+    "08033390298001": { dispositivo:"Hemiartroplastia da anca", componente:"Enovis Cabeça bipolar · CoCrMo", diametro:"57", tamanho:"28", referencia:"5527.09.570" },
+    "08033390040587": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"44", referencia:"5552.15.440" },
+    "08033390040624": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"52", referencia:"5552.15.520" },
+    "08033390040631": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"54", referencia:"5552.15.540" },
+    "08033390040648": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"56", referencia:"5552.15.560" },
+    "08033390040655": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"58", referencia:"5552.15.580" },
+    "08033390040662": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"60", referencia:"5552.15.600" },
+    "08033390040679": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"62", referencia:"5552.15.620" },
+    "08033390041256": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"64", referencia:"5552.15.640" },
+    "08033390085762": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"66", referencia:"5552.15.660" },
+    "08033390085779": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"68", referencia:"5552.15.680" },
+    "08033390085786": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"70", referencia:"5552.15.700" },
+    "08033390085793": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"72", referencia:"5552.15.720" },
+    "08033390085809": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"74", referencia:"5552.15.740" },
+    "08033390085816": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Cúpula acetabular (cup)", diametro:"76", referencia:"5552.15.760" },
+    "08033390086325": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Dual mobility · Mobile liner UHMWPE (cabeça 28)", diametro:"40", referencia:"5566.50.401" },
+    "08033390012447": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Dual mobility · Mobile liner UHMWPE (cabeça 28)", diametro:"42", referencia:"5566.50.420" },
+    "08033390086332": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner dual mobility CoCrMo", diametro:"40", tamanho:"M", referencia:"5885.09.040" },
+    "08033390020060": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner dual mobility CoCrMo", diametro:"42", tamanho:"L", referencia:"5885.09.042" },
+    "08033390041010": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro UHMWPE", diametro:"28", tamanho:"S", referencia:"5885.50.055" },
+    "08033390041027": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro UHMWPE", diametro:"28", tamanho:"M", referencia:"5885.50.058" },
+    "08033390041034": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro UHMWPE", diametro:"28", tamanho:"L", referencia:"5885.50.060" },
+    "08033390041041": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"28", tamanho:"S", referencia:"5885.51.055" },
+    "08033390041058": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"28", tamanho:"M", referencia:"5885.51.058" },
+    "08033390041065": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"28", tamanho:"L", referencia:"5885.51.060" },
+    "08033390041072": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"32", tamanho:"M", referencia:"5885.51.158" },
+    "08033390041089": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"32", tamanho:"L", referencia:"5885.51.160" },
+    "08033390041096": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro X-LIMA", diametro:"36", tamanho:"L", referencia:"5885.51.260" },
+    "08033390094672": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner neutro LimaVit", diametro:"28", tamanho:"S", referencia:"5885.54.055" },
+    "08033390041102": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded UHMWPE", diametro:"28", tamanho:"S", referencia:"5886.50.055" },
+    "08033390041119": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded UHMWPE", diametro:"28", tamanho:"M", referencia:"5886.50.058" },
+    "08033390041126": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded UHMWPE", diametro:"28", tamanho:"L", referencia:"5886.50.060" },
+    "08033390041133": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"28", tamanho:"S", referencia:"5886.51.055" },
+    "08033390041140": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"28", tamanho:"M", referencia:"5886.51.058" },
+    "08033390041157": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"28", tamanho:"L", referencia:"5886.51.060" },
+    "08033390041164": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"32", tamanho:"M", referencia:"5886.51.158" },
+    "08033390041171": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"32", tamanho:"L", referencia:"5886.51.160" },
+    "08033390041188": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded X-LIMA", diametro:"36", tamanho:"L", referencia:"5886.51.260" },
+    "08033390094702": { dispositivo:"Prótese total da anca", componente:"Enovis Delta · Liner protruded LimaVit", diametro:"28", tamanho:"S", referencia:"5886.54.055" },
+    "08033390122993": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"80", referencia:"8420.15.130" },
+    "08033390110693": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"15", referencia:"8420.15.005" },
+    "08033390123013": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"90", referencia:"8420.15.150" },
+    "08033390122962": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"65", referencia:"8420.15.100" },
+    "08033390018913": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"55", referencia:"8420.15.080" },
+    "08033390018906": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"50", referencia:"8420.15.070" },
+    "08033390018890": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"45", referencia:"8420.15.060" },
+    "08033390122986": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"75", referencia:"8420.15.120" },
+    "08033390122979": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"70", referencia:"8420.15.110" },
+    "08033390018920": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"60", referencia:"8420.15.090" },
+    "08033390123006": { dispositivo:"Prótese total da anca", componente:"Enovis Delta TT · Parafuso de cúpula", diametro:"6.5", tamanho:"85", referencia:"8420.15.140" },
     "07611819265066": { dispositivo:"Fio K", componente:"Synthes · Fio K longo (280 mm)", diametro:"2.0", tamanho:"280", referencia:"292.210S" }
   },
   campos: ['dispositivo','componente','lado','diametro','tamanho','referencia','lote','validade','gtin','serie','fabrico','mais','notas'], // ordem das colunas enviadas
@@ -8851,6 +9021,155 @@ const CONFIG = {
 /* GTINs ainda sem etiqueta vista: ao ler, a app pede para comparar com a etiqueta e não grava sozinha.
    Quando a etiqueta confirmar um código, apagar a linha dele. */
 const POR_CONFIRMAR = new Set([
+  "08033390006781", // 5010.09.281
+  "08033390296502", // 5010.09.281
+  "08033390006798", // 5010.09.282
+  "08033390006804", // 5010.09.283
+  "08033390296526", // 5010.09.283
+  "08033390006811", // 5010.09.284
+  "08033390296533", // 5010.09.284
+  "08033390296656", // 5010.09.321
+  "08033390006859", // 5010.09.322
+  "08033390296663", // 5010.09.322
+  "08033390296717", // 5010.09.323
+  "08033390296724", // 5010.09.324
+  "08033390006903", // 5010.09.361
+  "08033390296755", // 5010.09.361
+  "08033390006910", // 5010.09.362
+  "08033390006927", // 5010.09.363
+  "08033390006934", // 5010.09.364
+  "08033390296823", // 5010.09.364
+  "08033390007177", // 5010.42.281
+  "08033390183970", // 5010.42.281
+  "08033390258074", // 5010.42.281
+  "08033390297134", // 5010.42.281
+  "08033390007184", // 5010.42.282
+  "08033390183994", // 5010.42.282
+  "08033390297141", // 5010.42.282
+  "08033390298087", // 5010.42.282
+  "08033390007191", // 5010.42.283
+  "08033390184007", // 5010.42.283
+  "08033390297158", // 5010.42.283
+  "08033390298094", // 5010.42.283
+  "08033390007207", // 5010.42.321
+  "08033390184021", // 5010.42.321
+  "08033390297165", // 5010.42.321
+  "08033390298100", // 5010.42.321
+  "08033390007214", // 5010.42.322
+  "08033390184045", // 5010.42.322
+  "08033390297172", // 5010.42.322
+  "08033390298117", // 5010.42.322
+  "08033390007221", // 5010.42.323
+  "08033390179904", // 5010.42.323
+  "08033390297189", // 5010.42.323
+  "08033390298124", // 5010.42.323
+  "08033390007238", // 5010.42.361
+  "08033390184076", // 5010.42.361
+  "08033390297196", // 5010.42.361
+  "08033390298162", // 5010.42.361
+  "08033390007245", // 5010.42.362
+  "08033390184090", // 5010.42.362
+  "08033390297202", // 5010.42.362
+  "08033390298179", // 5010.42.362
+  "08033390007252", // 5010.42.363
+  "08033390184106", // 5010.42.363
+  "08033390297219", // 5010.42.363
+  "08033390298186", // 5010.42.363
+  "08033390007269", // 5010.42.364
+  "08033390184113", // 5010.42.364
+  "08033390297226", // 5010.42.364
+  "08033390298193", // 5010.42.364
+  "08033390046350", // 5010.42.401
+  "08033390184120", // 5010.42.401
+  "08033390297233", // 5010.42.401
+  "08033390298209", // 5010.42.401
+  "08033390046367", // 5010.42.402
+  "08033390184137", // 5010.42.402
+  "08033390297240", // 5010.42.402
+  "08033390298216", // 5010.42.402
+  "08033390046374", // 5010.42.403
+  "08033390184144", // 5010.42.403
+  "08033390297257", // 5010.42.403
+  "08033390298223", // 5010.42.403
+  "08033390046381", // 5010.42.404
+  "08033390184151", // 5010.42.404
+  "08033390297264", // 5010.42.404
+  "08033390298230", // 5010.42.404
+  "08033390009737", // 5527.09.450
+  "08033390297851", // 5527.09.450
+  "08033390009744", // 5527.09.460
+  "08033390297868", // 5527.09.460
+  "08033390009751", // 5527.09.470
+  "08033390297875", // 5527.09.470
+  "08033390009768", // 5527.09.480
+  "08033390297882", // 5527.09.480
+  "08033390009775", // 5527.09.490
+  "08033390297899", // 5527.09.490
+  "08033390009782", // 5527.09.500
+  "08033390297912", // 5527.09.500
+  "08033390009799", // 5527.09.510
+  "08033390297929", // 5527.09.510
+  "08033390009805", // 5527.09.520
+  "08033390297936", // 5527.09.520
+  "08033390009812", // 5527.09.530
+  "08033390297943", // 5527.09.530
+  "08033390009829", // 5527.09.540
+  "08033390297967", // 5527.09.540
+  "08033390009836", // 5527.09.550
+  "08033390297974", // 5527.09.550
+  "08033390009843", // 5527.09.560
+  "08033390297998", // 5527.09.560
+  "08033390009850", // 5527.09.570
+  "08033390298001", // 5527.09.570
+  "08033390040587", // 5552.15.440
+  "08033390040624", // 5552.15.520
+  "08033390040631", // 5552.15.540
+  "08033390040648", // 5552.15.560
+  "08033390040655", // 5552.15.580
+  "08033390040662", // 5552.15.600
+  "08033390040679", // 5552.15.620
+  "08033390041256", // 5552.15.640
+  "08033390085762", // 5552.15.660
+  "08033390085779", // 5552.15.680
+  "08033390085786", // 5552.15.700
+  "08033390085793", // 5552.15.720
+  "08033390085809", // 5552.15.740
+  "08033390085816", // 5552.15.760
+  "08033390086325", // 5566.50.401
+  "08033390012447", // 5566.50.420
+  "08033390086332", // 5885.09.040
+  "08033390020060", // 5885.09.042
+  "08033390041010", // 5885.50.055
+  "08033390041027", // 5885.50.058
+  "08033390041034", // 5885.50.060
+  "08033390041041", // 5885.51.055
+  "08033390041058", // 5885.51.058
+  "08033390041065", // 5885.51.060
+  "08033390041072", // 5885.51.158
+  "08033390041089", // 5885.51.160
+  "08033390041096", // 5885.51.260
+  "08033390094672", // 5885.54.055
+  "08033390041102", // 5886.50.055
+  "08033390041119", // 5886.50.058
+  "08033390041126", // 5886.50.060
+  "08033390041133", // 5886.51.055
+  "08033390041140", // 5886.51.058
+  "08033390041157", // 5886.51.060
+  "08033390041164", // 5886.51.158
+  "08033390041171", // 5886.51.160
+  "08033390041188", // 5886.51.260
+  "08033390094702", // 5886.54.055
+  "08033390122993", // 8420.15.130
+  "08033390110693", // 8420.15.005
+  "08033390123013", // 8420.15.150
+  "08033390122962", // 8420.15.100
+  "08033390018913", // 8420.15.080
+  "08033390018906", // 8420.15.070
+  "08033390018890", // 8420.15.060
+  "08033390122986", // 8420.15.120
+  "08033390122979", // 8420.15.110
+  "08033390018920", // 8420.15.090
+  "08033390123006", // 8420.15.140
   "00889024508996", // 574201000
   "00889024509009", // 574201010
   "00889024509016", // 574201020
@@ -9669,7 +9988,7 @@ function recordar(ler){
   if(ler){ const bi=CONFIG.gtins[g]; if(bi){ const cu=$('dispositivo').value, PR=CONFIG.procedimentos; let dsp=bi.dispositivo, cmp=bi.componente; if(cu&&PR[cu]){ if(PR[cu][bi.componente]) dsp=cu; else if(bi.alt&&bi.alt[cu]&&PR[cu][bi.alt[cu]]){ dsp=cu; cmp=bi.alt[cu]; } } carregar({dispositivo:dsp,componente:cmp,diametro:bi.diametro||'',tamanho:bi.tamanho||'',lado:bi.lado||'',referencia:bi.referencia||''}); return; }
     const m=mem[g], cur=$('dispositivo').value;
     if(m && cur && m.dispositivo && m.dispositivo!==cur){ msg('Este código já foi registado como «'+m.dispositivo+'». Mantive «'+cur+'», que escolheste.','warn'); return; }
-    if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
+    if(m){ carregar({dispositivo:m.dispositivo||$('dispositivo').value, componente:({'Chronos Vivify':'chronOS Vivify Block','Enovis Delta · Liner neutro':'Enovis Delta · Liner neutro LimaVit','Enovis Delta · Liner protruded':'Enovis Delta · Liner protruded LimaVit'}[m.componente]||m.componente)||$('componente').value, diametro:m.diametro||$('diametro').value, tamanho:m.tamanho||$('tamanho').value, referencia:m.referencia||$('referencia').value}); } }
   else { mem[g]={dispositivo:$('dispositivo').value,componente:$('componenteLivre').value.trim()||$('componente').value,diametro:$('diametro').value,tamanho:$('tamanho').value,referencia:$('referencia').value}; store.set('mem',mem); }
 }
 
@@ -9731,14 +10050,26 @@ function desenhar(){
         lista.splice(i,1); store.set('lista',lista); desenhar(); $('s-implante').scrollIntoView({behavior:'smooth'});
       };
     }
-    li.querySelector('button').onclick=()=>{ lista.splice(i,1); store.set('lista',lista); desenhar(); };
+    li.querySelector('button').onclick=()=>{ if(!it.enviado && !confirm('Este implante ainda não foi enviado para a folha. Apagar mesmo assim?')) return; lista.splice(i,1); store.set('lista',lista); desenhar(); };
     ul.appendChild(li);
   });
   $('vazio').style.display=lista.length?'none':'block';
 }
 $('btnHoje').onclick=()=> $('data').value=hoje();
-$('btnNova').onclick=()=>{ lista=[]; store.set('lista',lista); $('nsc').value=''; $('data').value=hoje(); limparForm(); desenhar(); };
-$('btnCancelar').onclick=()=>{ if(confirm('Apagar a lista desta cirurgia?')){ lista=[]; store.set('lista',lista); desenhar(); } };
+// frase com o que se perde ao apagar ('' = nada por enviar)
+function porEnviar(f){
+  const n=lista.filter(x=>!x.enviado).length, p=[];
+  if(n) p.push(n===1?'1 implante por enviar':n+' implantes por enviar');
+  if(f && CONFIG.campos.some(c=>c!=='dispositivo' && f[c])) p.push('1 implante a meio, no formulário');
+  return p.join(' e ');
+}
+function novaCirurgia(f){
+  const p=porEnviar(f);
+  if(p && !confirm('Atenção: há '+p+'. Se começares uma nova cirurgia, perde-se.\n\nOK = apagar e começar nova\nCancelar = não apagar nada')) return false;
+  lista=[]; store.set('lista',lista); $('nsc').value=''; $('data').value=hoje(); limparForm(); desenhar(); guardarRascunho(); return true;
+}
+$('btnNova').onclick=()=>novaCirurgia(registo());
+$('btnCancelar').onclick=()=>{ const p=porEnviar(); if(confirm((p?'Atenção: há '+p+'.\n\n':'')+'Apagar a lista desta cirurgia?')){ lista=[]; store.set('lista',lista); desenhar(); } };
 function limparForm(){ CONFIG.campos.forEach(c=>$(c).value=''); $('componenteLivre').value=''; limparMsgs(); sugerirComponentes(); }
 $('btnLimpar').onclick=limparForm;
 $('gtin').addEventListener('change',()=>recordar(true));
@@ -9775,11 +10106,11 @@ async function guardar(){
   }
   if(r.dispositivo && Object.keys(CONFIG.procedimentos[r.dispositivo]||{}).length && !r.componente){ msg('Falta escolher o componente (ou escrevê-lo à mão). Não gravado.','err'); return; }
   recordar(false);
-  const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); desenhar();
+  const item={...r,enviado:false}; lista.push(item); store.set('lista',lista); aEnviar=true; guardarRascunho(); desenhar();
   try{ await enviar({acao:'guardar',registo:r}); item.enviado=true; msg('✓ Guardado na folha ('+lista.length+'.º desta cirurgia): '+([r.componente,r.lado,r.diametro,r.tamanho].filter(Boolean).join(' · ')||r.dispositivo)+(r.referencia?' · Ref. '+r.referencia:'')+' · Lote '+(r.lote||'—'),'ok'); }
   catch(e){ msg('Não enviado ('+e.message+'). Fica na lista.','err'); }
   store.set('lista',lista); desenhar();
-  limparForm2();
+  limparForm2(); aEnviar=false; guardarRascunho();
 }
 function limparForm2(){ CONFIG.campos.forEach(c=>$(c).value=''); $('componenteLivre').value=''; $('referencia').dataset.auto=''; sugerirComponentes(); } // volta ao início (mantém só o NSC e a data da cirurgia)
 $('btnGuardar').onclick=guardar;
@@ -9935,9 +10266,41 @@ $('dispositivo').addEventListener('change',e=>{
 });
 montarDispositivos();
 
+/* ===== Rascunho: NSC, data e formulário, para nada se perder se a app fechar ===== */
+let rascunhoAtivo=false, aEnviar=false, ultimoRascunho='';
+function guardarRascunho(){
+  if(!rascunhoAtivo) return; // enquanto não respondes à pergunta de abertura, não mexe no que estava guardado
+  const r=registo();
+  if(aEnviar) CONFIG.campos.forEach(c=>r[c]=''); // o implante já está na lista
+  const j=JSON.stringify(r);
+  if(j!==ultimoRascunho){ store.set('rascunho',r); ultimoRascunho=j; }
+}
+setInterval(guardarRascunho,1000);
+addEventListener('pagehide',guardarRascunho);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) guardarRascunho(); });
+function reporRascunho(r){
+  const u=lista[lista.length-1]||{};
+  $('nsc').value=r.nsc||u.nsc||''; $('data').value=r.dataCirurgia||u.dataCirurgia||hoje();
+  if(CONFIG.campos.some(c=>r[c])){
+    carregar(r);
+    CONFIG.campos.forEach(c=>{ if(!['dispositivo','componente','diametro','tamanho'].includes(c)) def(c,r[c]||''); });
+  }
+}
+
 /* ===== Arranque ===== */
 $('data').value=hoje();
 desenhar();
+(function(){
+  const r=store.get('rascunho',null)||{}, meio=CONFIG.campos.some(c=>r[c]);
+  if(!lista.length && !r.nsc && !meio){ rascunhoAtivo=true; return; }
+  const u=lista[lista.length-1]||{}, nsc=r.nsc||u.nsc, dt=r.dataCirurgia||u.dataCirurgia, p=porEnviar(r);
+  $('abrirInfo').textContent=[nsc?'NSC '+nsc:'', dt?dt.split('-').reverse().join('/'):'', !lista.length?'':lista.length===1?'1 implante na lista':lista.length+' implantes na lista'].filter(Boolean).join(' · ');
+  $('abrirAviso').textContent=p?'Há '+p+'.':'';
+  const fechar=()=>{ $('abrir').style.display='none'; rascunhoAtivo=true; guardarRascunho(); };
+  $('btnContinuar').onclick=()=>{ reporRascunho(r); fechar(); };
+  $('btnAbrirNova').onclick=()=>{ if(novaCirurgia(r)) fechar(); };
+  $('abrir').style.display='flex'; $('btnContinuar').focus();
+})();
 
 /* ===== Apps Script (cola em script.google.com e publica como app web) =====
 const CHAVE='troca-isto';
